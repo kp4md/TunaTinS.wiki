@@ -72,17 +72,16 @@ and save settings.
 # Display Information
 The OLED display shows:
 1. Band Name (top line)
-2. Frequency in kHz (large text)
-3. Step Size / 60m Channel (bottom line)
-4. Encoder Position Dot: indicates which display line is active, the frequency or the step
-size.
-In Calibration Mode, the top line shows Calibrate XXXX ppb.
+1. Frequency in kHz (large text)
+1. Step Size / 60m Channel (bottom line)
+1. Encoder Position Dot: indicates which display line is active, the frequency or the step size.
+1. In Calibration Mode, the top line shows Calibrate XXXX ppb.
 
 ***
 
 # Required Arduino Libraries
 1. Adafruit SSD_1306
-2. Etherkit Si5351
+1. Etherkit Si5351
 
 ***
 
