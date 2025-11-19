@@ -10,7 +10,7 @@ The transmitter is comprised of two circuits:
 an Arduino Nano microcontroller driving an Si5351 frequency synthesizer module with a 128x64 pixel OLED digital frequency readout and
 an IRF510 MOSFET RF power amplifier with a low pass filter. The typical power output is 0.5 watts.
 The Tuna Tin S transmitter requires distinct band pass filters for operation on each of multiple frequency bands.
-See https://shop.qrp-labs.com/LPF for some low pass filter options and https://shop.qrp-labs.com/kits/ULPF for a filter switching board kit.
+A filter design tool is available at [Class E Design Spreadsheet](https://4sqrp.com/resource/classie/classie.html) or [this spreadsheet](https://docs.google.com/spreadsheets/d/1SyXx_rcVZvYHGLNGJtvW9o1FNvxYuF-3/)
 
 ## Original Arduino Nano Sketch
 The original Arduino sketch code set up the Si5351 module for operation within one frequency band. An encoder switch allowed selection of frequency and tuning steps within that one band. The author's original Arduino sketch codes are accessible to ARRL members in the https://www.arrl.org/qst-in-depth archive. This updated Arduino sketch is based on Fontana's original code with the enhancements enumerated below.
