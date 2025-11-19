@@ -156,26 +156,26 @@ The OLED display shows:
 
 # Display Examples
 ## Normal Frequency Digit Adjust Encoder Mode Display
-40m Freq (kHz) <- top line (band name)
-.              <- small dot shows Digit Adjust Encoder Mode
-7030.000       <- large frequency display
-Step 1 kHz     <- bottom line (step size)
+* 40m Freq (kHz) <- top line (band name)
+* .              <- small dot shows Digit Adjust Encoder Mode
+* 7030.000       <- large frequency display
+* Step 1 kHz     <- bottom line (step size)
 
 ![Normal Frequency Digit Adjust Encoder Mode Display](https://github.com/kp4md/TunaTinS/blob/main/IMG_6380.JPG)
 
 ## 60m Channel Mode
-60m Freq (kHz) <- top line (band name)
-.              <- small dot shows Channel Selection Encoder Mode
-5332.000       <- large frequency display
-Channel 1      <- bottom line (Channel #)
+* 60m Freq (kHz) <- top line (band name)
+* .              <- small dot shows Channel Selection Encoder Mode
+* 5332.000       <- large frequency display
+* Channel 1      <- bottom line (Channel #)
 
 ![60m Channel Mode](https://github.com/kp4md/TunaTinS/blob/main/IMG_6381.JPG)
 
 ## Calibration Mode
-Calibrate 102200 ppb <- top line shows current calibration factor
-.                    <- small dot shows Digit Adjust Encoder Mode
-9998.978             <- large frequency reference
-Step 1 Hz            <- bottom line (step size)
+* Calibrate 102200 ppb <- top line shows current calibration factor
+* .                    <- small dot shows Digit Adjust Encoder Mode
+* 9998.978             <- large frequency reference
+* Step 1 Hz            <- bottom line (step size)
 
 ![Calibration Mode](https://github.com/kp4md/TunaTinS/blob/main/IMG_6385.JPG)
 
