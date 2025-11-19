@@ -71,11 +71,10 @@ and save settings.
 
 # Display Information
 The OLED display shows:
-1. Band Name (top line)
+1. Top Line shows Band Name (in Normal Operating Mode) or Calibrate XXXX ppb (in Calibration Mode).
+1. Encoder Position Dot: indicates which display line is active, the Frequency or the Step Size.
 1. Frequency in kHz (large text)
 1. Step Size / 60m Channel (bottom line)
-1. Encoder Position Dot: indicates which display line is active, the frequency or the step size.
-1. In Calibration Mode, the top line shows Calibrate XXXX ppb.
 
 ***
 
@@ -94,7 +93,7 @@ The OLED display shows:
 ### Digit Select Mode (EncMode = true)
 1. ○ Rotate the encoder to select the active digit / step size for fine adjustments. The Step size appears in the bottom display line and as an underline cursor under the digit being tuned.
 
-## Calibration Mode
+## Calibration Mode (CalMode = true)
 1. The frequency tolerance of the Si5351 module’s quartz crystal may normally result in 1-2 kHz frequency error at 10 MHz. If desired, you may correct that error to 0.1 ppm across its entire frequency range (1 Hz at 10 MHz) using this procedure and an accurate frequency counter, spectrum analyzer or a receiver tuned to WWV or another accurate 10 MHz frequency source.
 1. Enter calibration mode with a medium press (0.5 – 2 s) on the encoder button.  Entering Calibration mode resets the ppb value to zero and the frequency display to 10000.000 kHz.
 1. The top display line shows the current calibration value in ppb. You adjust the encoder to determine the ppb value needed to compensate for the Si5351 quartz crystal frequency error.
