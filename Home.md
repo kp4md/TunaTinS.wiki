@@ -7,8 +7,9 @@ This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy
 
 The transmitter is comprised of two circuits:
 
-an Arduino Nano microcontroller driving an Si5351 frequency synthesizer module with a 128x64 pixel OLED digital frequency readout and
-an IRF510 MOSFET RF power amplifier with a low pass filter. The typical power output is 0.5 watts.
+1. an Arduino Nano microcontroller, EC11 rotary encoder, an Si5351 frequency synthesizer module, and a 128x64 pixel OLED digital frequency readout; and,
+1. an IRF510 MOSFET RF power amplifier with a band pass filter. The typical power output is 0.5 watts.
+
 The Tuna Tin S transmitter requires distinct band pass filters for operation on each of multiple frequency bands.
 A filter design tool is available at [Class E Design Spreadsheet](https://4sqrp.com/resource/classie/classie.html) or [this spreadsheet](https://docs.google.com/spreadsheets/d/1SyXx_rcVZvYHGLNGJtvW9o1FNvxYuF-3/)
 
