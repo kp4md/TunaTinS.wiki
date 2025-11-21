@@ -5,7 +5,7 @@ Welcome to the TunaTinS wiki!
 
 This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy (CW) transmitter designed by Bob Fontana, AK3Y. The full circuit description and construction details are published in December 2020 QST Journal with an update in the September 2022 issue https://www.arrl.org/qst .
 
-## [Hardware Diagrams](https://github.com/kp4md/TunaTinS/wiki/Hardware-Diagrams)
+## [Hardware and Schematic Diagrams](https://github.com/kp4md/TunaTinS/wiki/Hardware-Diagrams)
 
 ## Original Arduino Nano Sketch
 The original Arduino sketch code set up the Si5351 module for operation within one frequency band. An encoder switch allowed selection of frequency and tuning steps within that one band. The author's original Arduino sketch codes are accessible to ARRL members in the https://www.arrl.org/qst-in-depth archive. The Arduino IDE originally required installation of the Adafruit SSD1306 (Adafruit_SSD1306.h) and the Adafruit Si5351 (Adafruit_SI5351.h) Libraries to compile this sketch. The Upload Procedure for the libraries and sketches was posted at https://groups.io/g/DIYRadio/message/186
