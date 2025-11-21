@@ -1,9 +1,10 @@
 # Hardware Diagrams
 The Tuna Tin S transmitter is comprised of two circuits:
 
-1. an Arduino Nano microcontroller, EC11 rotary encoder, a 128x64 pixel OLED digital frequency readout, and an Si5351 frequency synthesizer module; 
+* an Arduino Nano microcontroller, EC11 rotary encoder, a 128x64 pixel OLED digital frequency readout, and an Si5351 frequency synthesizer module; 
+
 ![Synthesizer Block Diagram](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSBlockDiagram.jpg) ![Synthesizer Module Connections](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSSynthBoardDiagram.jpg)
-1. and an IRF510 MOSFET RF power amplifier with a 7 MHz bandpass filter. The typical power output is 0.5 watts.![Tuna Tin S Amplifier Stage](https://github.com/kp4md/TunaTinS/blob/main/TTS-AMP.png) 
+* and an IRF510 MOSFET RF power amplifier with a 7 MHz bandpass filter. The typical power output is 0.5 watts.![Tuna Tin S Amplifier Stage](https://github.com/kp4md/TunaTinS/blob/main/TTS-AMP.png) 
 
 The Tuna Tin S transmitter requires a distinct bandpass filter for operation on each frequency band.
 A filter design tool is available at [Class E Design Spreadsheet](https://4sqrp.com/resource/classie/classie.html) or [this spreadsheet](https://docs.google.com/spreadsheets/d/1SyXx_rcVZvYHGLNGJtvW9o1FNvxYuF-3/).
