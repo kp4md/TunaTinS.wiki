@@ -7,10 +7,9 @@ The transmitter is comprised of two circuits:
 The Tuna Tin S transmitter requires a distinct bandpass filter for operation on each frequency band.
 A filter design tool is available at [Class E Design Spreadsheet](https://4sqrp.com/resource/classie/classie.html) or [this spreadsheet](https://docs.google.com/spreadsheets/d/1SyXx_rcVZvYHGLNGJtvW9o1FNvxYuF-3/).
 
-## Original Arduino Nano Sketch
-The original Arduino sketch code set up the Si5351 module for operation within one frequency band. An encoder switch allowed selection of frequency and tuning steps within that one band. The author's original Arduino sketch codes are accessible to ARRL members in the https://www.arrl.org/qst-in-depth archive. The Arduino IDE originally required installation of the Adafruit SSD1306 (Adafruit_SSD1306.h) and the Adafruit Si5351 (Adafruit_SI5351.h) Libraries to compile this sketch. The Upload Procedure for the libraries and sketches was posted at https://groups.io/g/DIYRadio/message/186
 
-Our updated version 2.2 Arduino Nano sketch described below is based on Fontana's original code with the enhancements enumerated below.
+***
 
-## Required Libraries for TunaTinS_v2.2 Sketch
-Use the Arduino IDE Library Manager to install the [Adafruit SSD_1306 library](https://github.com/adafruit/Adafruit_SSD1306) and NT7S's [Etherkit Si5351 library](https://github.com/etherkit/Si5351Arduino) before compiling this sketch.
+# Project Schematic Diagram
+
+![Project Schematic Diagram](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSchematic.png)
