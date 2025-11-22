@@ -16,7 +16,7 @@
 
 1. Click Tools then Processor then ATMega328P; do NOT select ATMega328P (Old Bootloader)
 
-1. Click Tools-then Port then COM4; your port may be different
+1. Click Tools-then Port then COM4; your port may be different (Use Device Manager to find this if needed)
 
 1. Click Tools then Processor then ArduinoISP; do NOT select Arduino as ISP
 
