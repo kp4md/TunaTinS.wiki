@@ -8,7 +8,7 @@
 
 1. Download Arduino Sketch from [GitHub](https://github.com/kp4md/TunaTinS/releases/download/v2.2/TunaTinS_v2.2.ino) to a folder on your computer
 
-1. Plug a Mini-USB cable into the Nano and the other end to a USB port on the computer
+1. Plug a Mini-USB data cable into the Nano and the other end to a USB port on the computer
 
 1. Start the Arduino IDE
 
@@ -16,13 +16,13 @@
 
 1. Click Tools then Processor then ATMega328P; do NOT select ATMega328P (Old Bootloader)
 
-1. Click Tools-then Port then COM4; your port may be different (Use Device Manager to find this if needed)
+1. Click Tools-then Port then COM4; ← (your COM port may be different. Use Device Manager to find this if needed)
 
 1. Click Tools then Processor then ArduinoISP; do NOT select Arduino as ISP
 
 1. Observe options in the lower right of the IDE window, for example:
 
-1. Arduino Nano, ATMega328P on COM4
+1. Arduino Nano, ATMega328P on COM4 ← (use your COM port number here)
 
 1. Click Tools-Manage Libraries and enter adafruit; a list of Adafruit libraries will list
 
