@@ -8,12 +8,13 @@ This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy
 ## [Hardware and Schematic Diagrams](https://github.com/kp4md/TunaTinS/wiki/Hardware-Diagrams)
 
 ## Original Arduino Nano Sketch
-The original Arduino sketch code set up the Si5351 module for operation within one frequency band. An encoder switch allowed selection of frequency and tuning steps within that one band. The author's original Arduino sketch codes are accessible to ARRL members in the https://www.arrl.org/qst-in-depth archive. The Arduino IDE originally required installation of the Adafruit SSD1306 (Adafruit_SSD1306.h) and the Adafruit Si5351 (Adafruit_SI5351.h) Libraries to compile this sketch. The Upload Procedure for the libraries and sketches was posted at https://groups.io/g/DIYRadio/message/186
+The original Arduino sketch code set up the Si5351 module for operation within one frequency band. An encoder switch allowed selection of frequency and tuning steps within that one band. The author's original Arduino sketch codes are accessible to ARRL members in the https://www.arrl.org/qst-in-depth archive. The Arduino IDE originally required installation of the Adafruit SSD1306 (Adafruit_SSD1306.h) and the Adafruit Si5351 (Adafruit_SI5351.h) Libraries to compile this sketch.
 
 Our updated version 2.2 Arduino Nano sketch described below is based on Fontana's original code with the enhancements enumerated below.
 
 ## Required Libraries for TunaTinS_v2.2 Sketch
-The Arduino IDE requires installation of the [Adafruit SSD_1306 library](https://github.com/adafruit/Adafruit_SSD1306) and NT7S's [Etherkit Si5351 library](https://github.com/etherkit/Si5351Arduino) from its Library Manager to compile the sketch.
+The Arduino IDE requires installation of the [Adafruit SSD_1306 library](https://github.com/adafruit/Adafruit_SSD1306) and NT7S's [Etherkit Si5351 library](https://github.com/etherkit/Si5351Arduino) from its Library Manager to compile the sketch.  
+The Upload Procedure for the libraries and sketch is posted [in the Wiki](https://github.com/kp4md/TunaTinS/wiki/Arduino-Upload-Procedure)
 
 ***
 
@@ -29,11 +30,11 @@ Optimizations & revisions: Carol Milazzo KP4MD
 The Tuna Tin S v2.2 is a compact, Arduino-based QRP transmitter with:
 
 1. Si5351 frequency synthesizer
-1. OLED display (128×32, Adafruit SSD1306)
+1. OLED display (128×64, Adafruit SSD1306)
 1. EC11 (KY-040) Rotary encoder with push-button
-1. DPDT slide switch input for transmit mode, (one pole pulls up the Arduino Nano D8 pin to mute the Si5351 during receive, the other pole activates a DPDT antenna relay).  See the Project Schematic Diagram at the bottom of this document.
+1. SPDT slide switch input activates a DPDT relay for transmit mode, (one relay pole pulls up the Arduino Nano D8 pin to mute the Si5351 during receive, the other relay pole switches the antenna between the transmitter and an external receiver).  See [our Project Schematic Diagram](https://github.com/kp4md/TunaTinS/wiki/Hardware-Diagrams#project-schematic-diagram).
 1. In addition to controlling the Tuna Tin S transmitter frequencies, the software allows the Si5351 to serve as a low-level signal source (Variable Frequency Oscillator) continuously variable from 4 kHz through 225 MHz.
-1. The software incorporates a calibration function that can set the frequency accuracy to 0.1 ppm over the entire frequency range. The calibration factor is stored in non-volatile EEPROM memory.
+1. The software incorporates a calibration function that can set the frequency accuracy to 0.1 ppm over the entire 4 kHz to 225 MHz frequency range. The calibration factor is stored in non-volatile EEPROM memory.
 1. Each of the 15 amateur radio frequency bands from 2200m (137 kHz) through 1.25m (222 MHz) is preset to its QRP CW calling frequency upon power up.
 1. Each frequency band retains its last used frequency in memory while powered up.
 1. The user may define and store a default startup frequency in non-volatile EEPROM memory.
@@ -46,7 +47,7 @@ and save settings.
 
 ## Notes
 1. NT7S’s Etherkit Si5351 library  automates the PLL setup and offers continuous RF spectrum coverage from 4 kHz through 225 MHz.
-1. The encoder serves multiple functions. Rotation adjusts a frequency digit or step size. One quick tap alternates the encoder between digit select and digit adjust modes. A medium press (0.5-2s) toggles between normal operating mode and calibration mode. A long press (>2s) saves the displayed frequency as a user-defined startup frequency (in normal mode) or saves the displayed ppb crystal correction factor (in calibration node) into non-volatile EEPROM.
+1. The encoder serves multiple functions. **Rotation** adjusts a frequency digit or step size. **One quick tap (<0.5s)** alternates the encoder between digit select and digit adjust modes. **A medium press (0.5-2s)** toggles between normal operating mode and calibration mode. **A long press (>2s)** saves the displayed frequency as a user-defined startup frequency (in normal mode) or saves the displayed ppb crystal correction factor (in calibration node) into non-volatile EEPROM.
 1. The tuning steps are: Band change, 1 MHz, 100 kHz, 10 kHz, 1 kHz, 100 Hz, 10 Hz and 1 Hz, in either direction. The 60m band tuning steps through the USA's five discrete 5 MHz channels.
 1. The integrated frequency calibration function permits setting the crystal correction factor to 0.1 ppm and saves it into non-volatile EEPROM.
 
@@ -57,17 +58,17 @@ and save settings.
 1. Rotate: changes frequency or selects digits, depending on the encoder mode
 1. Press: toggles modes or saves values
 ## Slide Switch (TR_Pin)
-1. When LOW, enables Si5351 output (Transmit)
-1. When HIGH, disables output (Receive)
+1. When LOW, enables Si5351 output (Transmit) and switches the antenna relay to the transmitter.
+1. When HIGH, disables output (Receive) and switches the antenna relay to an external receiver.
 
 ***
 
 # Display Information
 The OLED display shows:
 1. Top Line shows Band Name (in Normal Operating Mode) or Calibrate XXXX ppb (in Calibration Mode).
-1. Encoder Position Dot: indicates which display line is active, the Frequency or the Step Size.
+1. Encoder Position Dot indicates which display line is active: the Frequency or the Step Size.
 1. Frequency in kHz (large text)
-1. Step Size / 60m Channel (bottom line)
+1. Bottom Line shows the Step Size or 60m Channel
 
 ***
 
@@ -84,7 +85,7 @@ The OLED display shows:
 1. Tap the encoder button once quickly to toggle between digit adjust and digit select modes
 
 ### Digit Select Mode (EncMode = true)
-1. ○ Rotate the encoder to select the active digit / step size for fine adjustments. The Step size appears in the bottom display line and as an underline cursor under the digit being tuned.
+1. Rotate the encoder to select the active digit / step size for fine adjustments. The Step size appears in the bottom display line and as an underline cursor under the digit being tuned.
 
 ## Calibration Mode (CalMode = true)
 1. The frequency tolerance of the Si5351 module’s quartz crystal may normally result in 1-2 kHz frequency error at 10 MHz. If desired, you may correct that error to 0.1 ppm across its entire frequency range (1 Hz at 10 MHz) using this procedure and an accurate frequency counter, spectrum analyzer or a receiver tuned to WWV or another accurate 10 MHz frequency source.
@@ -95,9 +96,9 @@ The OLED display shows:
 1. Move the slide switch to the Xmit position to enable the Si5351 synthesizer.
 1. If using a frequency counter or spectrum analyzer, rotate the encoder to adjust calibration value until you achieve a 10.000000 MHz frequency reading. If using a nearby receiver, listen for the heterodyne tone in the receiver and adjust the encoder until you hear the zero beat of the Si5351 synthesizer against the reference 10 MHz signal. Toggle the encoder between digit adjust and digit select modes as needed for fine adjustment.
 1. Disable the Si5351 synthesizer with the slide switch
-1. Long press (>2 s) the encoder button to store the calibration factor permanently and exit to normal operating mode
-1. A medium press (0.5 – 2 s) toggles to normal operating mode without saving the ppb value. Toggling back to calibration mode will again reset the ppb value to zero and the display frequency to 10000.000 kHz.
-1. As the Si5351 reference crystal is not temperature compensated, the Si5351 frequency may normally vary within 1-2 Hz at 10 MHz with changes in ambient temperature.
+1. **Long press (>2 s)** the encoder button to store the calibration factor permanently and exit to normal operating mode.  
+**A medium press (0.5 – 2 s)** toggles to normal operating mode without saving the ppb value. Toggling back to calibration mode will again reset the ppb value to zero and the display frequency to 10000.000 kHz.
+1. As the Si5351 reference crystal is not temperature compensated, after calibration the Si5351 frequency may normally vary within 1-2 Hz at 10 MHz due to changes in ambient temperature.
 
 ***
 
@@ -134,16 +135,18 @@ The OLED display shows:
 
 # Button Press Summary
 ## Press Duration                              Action
-< 500 ms (short)            Toggle Encoder Mode (digit select / digit adjust)
-500 – 2000 ms               Toggle Calibration Mode / Normal operating Mode
-> 2000 ms (long)            Save calibration (if in Cal Mode) or user default startup frequency (if in normal mode)
+**< 500 ms (short)**            Toggle Encoder Mode (digit select ↔ digit adjust)
+
+**500 – 2000 ms (medium)**      Toggle Normal Mode ↔ Calibration Mode
+
+**> 2000 ms (long)**            Save user default startup frequency (if in Normal Mode) ↔ Save calibration factor and return to Normal Mode (if in Calibration Mode)
 
 ***
 
 # TR (Transmit) Control
 1. Slide switch input on TR_Pin
-1. When activated (LOW): Si5351 output enabled
-1. When deactivated (HIGH): Si5351 output disabled
+1. When activated (LOW): Si5351 output enabled and switches the antenna to the transmitter.
+1. When deactivated (HIGH): Si5351 output disabled and switches the antenna to an external receiver.
 
 ***
 
