@@ -115,3 +115,5 @@ If the encoder button is pressed longer than 2 seconds while in Calibrate mode, 
       display.display();
       delay(1000);
       Display_Freq(Freq1);
+
+![Calibration Mode Display](https://github.com/kp4md/TunaTinS/blob/main/IMG_6385.JPG)
