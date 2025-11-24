@@ -88,7 +88,7 @@ While in Calibration mode, calculate the ppb correction factor from the display 
       display.print(ppb);
       display.print(F(" ppb"));
 
-### Lines 364-386:
+### Lines 364-373 and 380-386:
 
 If the encoder button is pressed longer than 2 seconds while in Calibrate mode, save the ppb correction factor into EEPROM memory, re-initialize the Si5351 with the new ppb value, toggle the CalMode flag to false, restore the Normal operating frequency, band and step size, Display "Saved!! for 1 second, and refresh the frequency display.
 
