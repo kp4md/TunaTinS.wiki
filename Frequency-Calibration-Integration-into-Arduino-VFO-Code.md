@@ -74,8 +74,8 @@ In the Loop, test for the Calibration Mode toggle which is an encoder button pre
       Band = tmpBand;
       sa = tmpsa;
     }
-    deltaFreq = getStep((uint8_t)sa);  // Restore Step size from StepArray index
-    SetFreq(Band, Freq1);              // Reset Si5351 to Normal operating frequency
+    deltaFreq = getStep((uint8_t)sa);  // Set Step size from StepArray index
+    SetFreq(Band, Freq1);              // Set Si5351 frequency
 
 ### Lines 179-184:
 
