@@ -6,7 +6,7 @@ Conveniently, in [the Etherkit Si5351 Arduino Library](https://github.com/etherk
 
 Many published Arduino VFO sketches describe a frequency calibration procedure that requires measuring the difference of the Si5351 output frequency and its programmed frequency and [manually calculating the correction factor](https://lloydm.net/Demos/Si5351.html); 
 
-> **_Correction Factor (PPB) = (Measured Frequency - Programmed Frequency)/Programmed Frequency x 10,000,000,000_**
+> **_Correction Factor (PPB) = (Measured Frequency - Programmed Frequency)/Programmed Frequency x 1,000,000,000_**
 
 or uploading [a separate Si5351 calibration sketch](https://github.com/etherkit/Si5351Arduino/tree/master/examples/si5351_calibration) that determines the correction factor using keyboard input to tune the Si5351 until its output matches a reference frequency.  In both cases, the procedure requires the inconvenience of loading code into the Arduino IDE, manually editing the correction factor, recompiling, and uploading the code into the Arduino, all of which can introduce errors.   
 
