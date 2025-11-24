@@ -12,7 +12,7 @@ or uploading [a separate Si5351 calibration sketch](https://github.com/etherkit/
 
 This better practice eliminates these extra tasks and increases user convenience by incorporating the frequency calibration calculations and storage into the main VFO sketch using: a few variables; several lines of code; and storing the ppb correction factor in non-volatile EEPROM memory.
 
-## The Solution implemented in this TunaTinS_v2.2 sketch
+## The Solution implemented in this [TunaTinS_v2.2 sketch](https://github.com/kp4md/TunaTinS/releases/download/v2.2/TunaTinS_v2.2.ino)
 
 Here below is the added code using a 10.000000 MHz frequency counter or signal source, with references to lines in the TunaTinS_v2.2 Arduino sketch.
 
