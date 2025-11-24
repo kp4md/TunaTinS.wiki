@@ -56,7 +56,7 @@ Load the EEPROM data at the beginning of the Setup;
 
 ### Lines 387-404:
 
-In the Loop, test for the Calibration Mode toggle, an encoder button press between 500 and 2000 ms; 
+In the Loop, test for the Calibration Mode toggle which is an encoder button press between 500 and 2000 ms; 
 
 	else if (pressDuration >= 500) {  // medium press 500-2000 ms: toggle CalMode
     CalMode = !CalMode;
