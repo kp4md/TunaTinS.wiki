@@ -10,7 +10,7 @@ Many published Arduino VFO sketches describe a frequency calibration procedure t
 
 or uploading [a separate Si5351 calibration sketch](https://github.com/etherkit/Si5351Arduino/tree/master/examples/si5351_calibration) that determines the correction factor using keyboard input to tune the Si5351 until its output matches a reference frequency.  In both cases, the procedure requires the inconvenience of loading code into the Arduino IDE, manually editing the correction factor, recompiling, and uploading the code into the Arduino, all of which can introduce errors.   
 
-This better practice eliminates these extra tasks and increases user convenience by incorporating the frequency calibration calculations and storage into the VFO sketch using: a few variables; several lines of code; and storing the ppb correction factor in non-volatile EEPROM memory.
+This better practice eliminates these extra tasks and increases user convenience by incorporating the frequency calibration calculations and storage into the main VFO sketch using: a few variables; several lines of code; and storing the ppb correction factor in non-volatile EEPROM memory.
 
 ## The Solution implemented in this TunaTinS_v2.2 sketch
 
