@@ -4,13 +4,13 @@ Variations in the Si5351's quartz crystal tolerance can typically cause an outpu
 
 Conveniently, in the Etherkit Si5351 Library, the third argument in the Si5351 initialization statement si5351.init(SI5351_CRYSTAL_LOAD_8PF, 0, 0) specifies the oscillator correction factor, a signed 32-bit integer of the parts-per-billion (ppb) value that the actual oscillation frequency deviates from the specified frequency.
 
-Many published Arduino VFO sketches describe a frequency calibration procedure that requires measuring the difference of the Si5351 output frequency and its programmed frequency and manually calculating frequency correction factor; 
+Many published Arduino VFO sketches describe a frequency calibration procedure that requires measuring the difference of the Si5351 output frequency and its programmed frequency and [manually calculating the correction factor](https://lloydm.net/Demos/Si5351.html); 
 
 > **_Correction Factor (PPB) = (Measured Frequency - Programmed Frequency)/Programmed Frequency x 10,000,000,000_**
 
-or uploading a separate Si5351 calibration sketch that determines the correction factor using keyboard input to tune the Si5351 until its output matches a reference frequency.  In both cases, the procedure requires the inconvenience of loading code into the Arduino IDE, manually editing the correction factor, recompiling, and uploading the code into the Arduino, all of which can introduce errors.   
+or uploading [a separate Si5351 calibration sketch](https://github.com/etherkit/Si5351Arduino/tree/master/examples/si5351_calibration) that determines the correction factor using keyboard input to tune the Si5351 until its output matches a reference frequency.  In both cases, the procedure requires the inconvenience of loading code into the Arduino IDE, manually editing the correction factor, recompiling, and uploading the code into the Arduino, all of which can introduce errors.   
 
-This better practice eliminates these extra tasks and increases user convenience by incorporating the calibration into the VFO sketch with: a few variables; several lines of code; and storing the ppb correction factor in non-volatile EEPROM memory.
+This better practice eliminates these extra tasks and increases user convenience by incorporating the frequency calibration into the VFO sketch with: a few variables; several lines of code; and storing the ppb correction factor in non-volatile EEPROM memory.
 
 ## The Solution implemented in this TunaTinS_v2.2 sketch
 
