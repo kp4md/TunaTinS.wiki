@@ -24,7 +24,7 @@ Define an EEPROM address for the ppb calibration value;
 
 ### Lines 80-81 and 84-86:
 
-Declare: the Boolean variable "CalMode" as a flag to indicate operation in Normal mode (False) or Calibration mode (true); the ppb correction factor as a 32 bit signed integer variable "ppb"; and variables tmpFreq, tmpBand, and tmpsa (StepArray index) to hold the Normal operating frequency while in the Calibration mode; 
+Declare: the Boolean variable "CalMode" as a flag to indicate operation in Normal mode (False) or Calibration mode (true); the ppb correction factor as a 32 bit signed integer variable "ppb"; and variables tmpFreq, tmpBand (BandArray index), and tmpsa (StepArray index) to hold the Normal operating frequency while in the Calibration mode; 
 
 	bool CalMode = false;
 	long ppb = 0;  // will update from EEPROM in setup
