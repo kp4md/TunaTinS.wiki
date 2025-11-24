@@ -24,7 +24,7 @@ Define an EEPROM address for the ppb calibration value;
 
 ### Lines 80-81 and 84-86:
 
-Declare: the Boolean variable "CalMode" as a flag to indicate operation in Normal mode (False) or Calibration mode (true); the ppb correction factor as a 32 bit signed integer variable "ppb"; and variables tmpFreq, tmpBand, and tmpsa (StepArray index); 
+Declare: the Boolean variable "CalMode" as a flag to indicate operation in Normal mode (False) or Calibration mode (true); the ppb correction factor as a 32 bit signed integer variable "ppb"; and variables tmpFreq, tmpBand, and tmpsa (StepArray index) to hold the Normal operating frequency while in the Calibration mode; 
 
 	bool CalMode = false;
 	long ppb = 0;  // will update from EEPROM in setup
@@ -50,7 +50,7 @@ Load the EEPROM data at the beginning of the Setup;
 	void setup() {
 	  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
 
-	  loadSettings();  // loads ppb and defaults (sets ppb, Freq1, Band, StepArray Index sa )
+	  loadSettings();  // loads ppb and user-defined startup default frequency (sets ppb, Freq1, Band, StepArray Index sa )
 
 	  si5351.init(SI5351_CRYSTAL_LOAD_8PF, 0, ppb);
 
