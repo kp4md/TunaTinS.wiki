@@ -2,7 +2,11 @@
 
 Variations in the Si5351's quartz crystal tolerance can typically cause an output frequency error of up to 1 or 2 kHz in the HF range.  It is possible for the Si5351 to achieve a frequency accuracy of up to 0.1 ppm across its 4 kHz to 225 MHz operating range by calibrating it against an known primary frequency standard such as WWV on 10 MHz.  Not only is this useful to assure operation on the intended frequency, but it can also enable the Si5351 to serve as a general purpose secondary frequency standard over its operating range.
 
-Conveniently, in [the Etherkit Si5351 Arduino Library](https://github.com/etherkit/Si5351Arduino#Example), the third argument in the Si5351 initialization statement si5351.init(SI5351_CRYSTAL_LOAD_8PF, 0, 0) specifies the oscillator correction factor, a signed 32-bit integer of the parts-per-billion (ppb) value that the actual oscillation frequency deviates from the specified frequency.
+Conveniently, in [the Etherkit Si5351 Arduino Library](https://github.com/etherkit/Si5351Arduino#Example), the third argument in the Si5351 initialization statement 
+
+    si5351.init(SI5351_CRYSTAL_LOAD_8PF, 0, 0)
+
+specifies the oscillator correction factor, a signed 32-bit integer of the parts-per-billion (ppb) value that the actual oscillation frequency deviates from the specified frequency.
 
 Many published Arduino VFO sketches describe a frequency calibration procedure that requires measuring the difference of the Si5351 output frequency and its programmed frequency and [manually calculating the correction factor](https://lloydm.net/Demos/Si5351.html); 
 
