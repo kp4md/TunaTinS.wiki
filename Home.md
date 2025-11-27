@@ -93,7 +93,7 @@ The OLED display shows:
 1. Connect an appropriate 50 ohm dummy load or attenuator to the Tuna Tin S output connector.
 1. Tune a nearby receiver to WWV or another accurate frequency reference on 10 MHz, or feed the Tuna TIn S output through an attenuator to an accurately calibrated frequency counter or spectrum analyzer.
 1. Move the slide switch to the Xmit position to enable the Si5351 synthesizer.
-1. If using a frequency counter or spectrum analyzer, rotate the encoder to adjust calibration value until you achieve a 10.000000 MHz frequency reading. If using a nearby receiver, listen for the heterodyne tone in the receiver and adjust the encoder until you hear the zero beat of the Si5351 synthesizer against the reference 10 MHz signal. Toggle the encoder between digit adjust and digit select modes as needed for fine adjustment.
+1. If using a nearby receiver, listen for the heterodyne tone in the receiver and adjust the encoder until you hear the zero beat of the Si5351 synthesizer against WWV or the reference 10 MHz signal. If using a frequency counter or spectrum analyzer, rotate the encoder to adjust calibration value until you achieve a 10.000000 MHz frequency reading. Toggle the encoder between digit adjust and digit select modes as needed for fine adjustment.
 1. Disable the Si5351 synthesizer with the slide switch
 1. **Long press (>2 s)** the encoder button to store the calibration factor permanently and exit to normal operating mode.  
 **A medium press (0.5 – 2 s)** toggles to normal operating mode without saving the ppb value. Toggling back to calibration mode will again reset the ppb value to zero and the display frequency to 10000.000 kHz.
