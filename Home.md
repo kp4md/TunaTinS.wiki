@@ -18,7 +18,7 @@ The Arduino IDE requires installation of the [Adafruit SSD_1306 library](https:/
 ***
 
 # Arduino Nano Si5351 VFO Sketch – User Instruction Guide
-## Version 2.2 – Optimized for Arduino Nano with Adafruit SSD1306 Display
+## Version 2.2 – for Arduino Nano with SSD1306 OLED Display and Integrated 10 MHz Frequency Calibration
 Original design: Bob Fontana AK3Y
 Optimizations & revisions: Carol Milazzo KP4MD
 
