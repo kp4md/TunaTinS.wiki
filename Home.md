@@ -1,7 +1,7 @@
 Welcome to the TunaTinS wiki!
 
-# TunaTinS_v2.2 Arduino Nano Sketch For TunaTinS QRP Transmitter
-## Arduino Nano sketch for Bob Fontana AK3Y's Tuna Tin S QRPp CW Transmitter
+# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.2 with 10 MHz Calibration
+## Arduino Nano VFO sketch for Bob Fontana AK3Y's Tuna Tin S QRPp CW Transmitter or a Stand-alone VFO
 
 This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy (CW) transmitter designed by Bob Fontana, AK3Y. The full circuit description and construction details are published in December 2020 QST Journal with an update in the September 2022 issue https://www.arrl.org/qst .
 
@@ -18,7 +18,7 @@ The Upload Procedure for the libraries and sketch is posted [in the Wiki](https:
 
 ***
 
-# Tuna Tin S QRP Transmitter – User Instruction Guide
+# Arduino Nano Si5351 VFO Sketch – User Instruction Guide
 ## Version 2.2 – Optimized for Arduino Nano with Adafruit SSD1306 Display
 Original design: Bob Fontana AK3Y
 Optimizations & revisions: Carol Milazzo KP4MD
