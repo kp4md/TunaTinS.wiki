@@ -1,4 +1,4 @@
-# Frequency Calibration Integration into Arduino VFO code for the Si5351
+# Frequency Calibration Integration into Arduino Si5351 VFO code
 
 Variations in the Si5351's quartz crystal tolerance can typically cause an output frequency error of up to 1 or 2 kHz in the HF range.  It is possible for the Si5351 to achieve a frequency accuracy of up to 0.1 ppm across its 4 kHz to 225 MHz operating range by calibrating it against an known primary frequency standard such as a receiver tuned to WWV on 10 MHz or with an accurate frequency counter.  Not only is this useful to assure operation on the intended frequency, but it can also enable the Si5351 to serve as a general purpose secondary frequency standard over its operating range.
 
