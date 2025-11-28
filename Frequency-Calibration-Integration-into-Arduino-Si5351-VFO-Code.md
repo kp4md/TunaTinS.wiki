@@ -8,13 +8,13 @@ Conveniently, in [the Etherkit Si5351 Arduino Library](https://github.com/etherk
 
 specifies the oscillator correction factor, a signed 32-bit integer of the parts-per-billion (ppb) value that the actual oscillation frequency deviates from the specified frequency.
 
-Many published Arduino VFO sketches describe a frequency calibration procedure that requires measuring the difference of the Si5351 output frequency and its programmed frequency and [manually calculating the correction factor](https://lloydm.net/Demos/Si5351.html); 
+Other published Arduino VFO sketches describe a frequency calibration procedure that requires measuring the difference of the Si5351 output frequency and its programmed frequency and [manually calculating the correction factor](https://lloydm.net/Demos/Si5351.html); 
 
 > **_Correction Factor (PPB) = (Measured Frequency - Programmed Frequency)/Programmed Frequency x 1,000,000,000_**
 
 or uploading [a separate Si5351 calibration sketch](https://github.com/etherkit/Si5351Arduino/tree/master/examples/si5351_calibration) that determines the correction factor using keyboard input to tune the Si5351 until its output matches a reference frequency.  In both cases, the procedure requires the inconvenience of loading another sketch into the Arduino IDE, manually editing the correction factor, recompiling, and uploading the VFO code into the Arduino, all of which can introduce errors.   
 
-This better practice eliminates those extra tasks and increases user convenience by incorporating the frequency calibration calculations and storage into the main VFO sketch using: a few variables; several lines of code; and storing the ppb correction factor in non-volatile EEPROM memory.
+The better practice described here eliminates those extra tasks and increases user convenience by incorporating the frequency calibration calculations and storage into the main VFO sketch using: a few variables; several lines of code; and storing the ppb correction factor in non-volatile EEPROM memory.
 
 ## The Solution implemented in this TunaTinS_v2.2 sketch.
 
