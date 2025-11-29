@@ -12,7 +12,7 @@ The original Arduino sketch code set up the Si5351 module for operation within o
 
 Our updated version 2.2.1 Arduino Nano sketch described below is based on Fontana's original code with the enhancements enumerated below.
 
-## Required Libraries for TunaTinS_v2.2 Sketch
+## Required Libraries for TunaTinS_v2.2.1 Sketch
 The Arduino IDE requires installation of the [Adafruit SSD_1306 library](https://github.com/adafruit/Adafruit_SSD1306) and NT7S's [Etherkit Si5351 library](https://github.com/etherkit/Si5351Arduino) from its Library Manager to compile the sketch.  The Upload Procedure for the libraries and sketch is posted [in the Wiki](https://github.com/kp4md/TunaTinS/wiki/Arduino-Upload-Procedure)
 
 ***
@@ -192,7 +192,7 @@ The OLED display shows:
 ***
 
 # Version Info
-## Sketch Version: v2.2..1 (27Nov2025)
+## Sketch Version: v2.2.1 (27Nov2025)
 ## Optimizations:
 1. Reduced RAM usage (PROGMEM for strings/arrays)
 1. Faster ISR for rotary encoder
