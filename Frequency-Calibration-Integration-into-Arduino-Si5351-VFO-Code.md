@@ -16,9 +16,9 @@ or uploading [a separate Si5351 calibration sketch](https://github.com/etherkit/
 
 The better practice described here eliminates those extra tasks and increases user convenience by incorporating the frequency calibration calculations and storage into the main VFO sketch using: a few variables; several lines of code; and storing the ppb correction factor in non-volatile EEPROM memory.
 
-## The Solution implemented in this TunaTinS_v2.2 sketch.
+## The Solution implemented in this TunaTinS_v2.2.1 sketch.
 
-Here below is the added code using a 10.000000 MHz frequency counter or signal source, with references to lines in the [TunaTinS_v2.2 sketch](https://github.com/kp4md/TunaTinS/releases/download/v2.2/TunaTinS_v2.2.ino).
+Here below is the added code using a 10.000000 MHz frequency counter or signal source, with references to lines in the [TunaTinS_v2.2.1 sketch](https://github.com/kp4md/TunaTinS/releases/download/v2.2/TunaTinS_v2.2.1.ino).
 
 ### Line 20:
 
@@ -35,10 +35,10 @@ Declare: the Boolean variable "CalMode" as a flag to indicate operation in Norma
 
 	long oldFreq = 0;
 	long tmpFreq = 0;
-	int tmpBand = 0;
-	int tmpsa = 0;
+	uint8_t tmpBand = 0;
+	uint8_t tmpstepIndex = 0;
 
-### Lines 235-239:
+### Lines 241-244:
 
 Load the EEPROM data at the beginning of the Setup;
 
@@ -48,76 +48,76 @@ Load the EEPROM data at the beginning of the Setup;
 	  EEPROM.get(EE_PPB, ppb);
 	  if (ppb < -1000000L || ppb > 1000000L) ppb = 0;  // sanity check
 
-### and Lines 271-277:
+### and Lines 276-282:
 
 	 // ---------- Setup ----------
 	void setup() {
 	  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
 
-	  loadSettings();  // loads ppb and user-defined startup default frequency (sets ppb, Freq1, Band, StepArray Index sa )
+	  loadSettings();  // loads ppb and defaults (sets ppb, Freq1, Band, stepIndex)
 
 	  si5351.init(SI5351_CRYSTAL_LOAD_8PF, 0, ppb);
 
-### Lines 387-404:
+### Lines 391-408:
 
 In the Loop, test for the Calibration Mode toggle which is an encoder button press between 500 and 2000 ms; 
 
-	else if (pressDuration >= 500) {  // medium press 500-2000 ms: toggle CalMode
-    CalMode = !CalMode;
-    if (CalMode) {  // Calibration mode initializes Freq to 10 MHz and ppb to 0
-      tmpFreq = Freq1;  // Store Normal operating Frequency, Band, and StepArray index
-      tmpBand = Band;
-      tmpsa = sa;
-      Freq1 = 10000000L;  // initialize Freq to 10 MHz and ppb to 0
-      ppb = 0;
-      Band = 6;           // sets Band index to 6 (30m)
-      sa = 5;             // sets StepArray index to 5 (100 Hz)
-      si5351.init(SI5351_CRYSTAL_LOAD_8PF, 0, ppb);  // reinit with new ppb
-    } else {                                         // Exiting Calibration mode restores normal operating mode frequency, band and step size without saving stored ppb value to EEPROM
-      Freq1 = tmpFreq;                // Restore Normal operating Frequency, Band, and StepArray index
-      Band = tmpBand;
-      sa = tmpsa;
-    }
-    deltaFreq = getStep((uint8_t)sa);  // Set Step size from StepArray index
-    SetFreq(Band, Freq1);              // Set Si5351 frequency
+    } else if (pressDuration >= 500) {  // medium press 500-2000 ms: toggle CalMode
+      CalMode = !CalMode;
+      if (CalMode) {  // if entering Calibration mode, initialize Freq to 10 MHz and ppb to 0
+        tmpFreq = Freq1;
+        tmpBand = Band;
+        tmpstepIndex = stepIndex;
+        Freq1 = 10000000L;
+        ppb = 0;
+        Band = 6;
+        stepIndex = 5;
+        si5351.init(SI5351_CRYSTAL_LOAD_8PF, 0, ppb);  // reinit with new ppb
+      } else {                                         // if exiting Calibration mode, restore normal operating mode frequency, band and step size without saving stored ppb value to EEPROM
+        Freq1 = tmpFreq;
+        Band = tmpBand;
+        stepIndex = tmpstepIndex;
+      }
+      deltaFreq = getStep((uint8_t)stepIndex);
+      SetFreq(Band, Freq1);
 
-### Lines 179-184:
+### Lines 178-183:
 
 While in Calibration mode, calculate the ppb correction factor from the display frequency and the 10.000000 MHz reference frequency and display it on the first display line;
 
-	if (CalMode) {
-      display.setCursor(0, 0);  // if in calibrate mode display ppb
-      ppb = (10000000L - (long)freq) * 100L;
-      display.print(F("Calibrate "));  // F() keeps string in flash
-      display.print(ppb);
-      display.print(F(" ppb"));
+      if (CalMode) {  // if in calibrate mode, display line 1 is ppb
+        display.setCursor(0, 0);
+        ppb = (10000000L - (long)freq) * 100L;
+        display.print(F("Calibrate "));  // F() keeps string in flash
+        display.print(ppb);
+        display.print(F(" ppb"));
 
-### Lines 364-373 and 380-386:
+### Lines 368-377 and 384-390:
 
 When the Si5351 output frequency is exactly 10.000000 MHz, the user presses the encoder button longer than 2 seconds while in Calibrate mode to: save the ppb correction factor into EEPROM memory; re-initialize the Si5351 with the new ppb value; toggle the CalMode flag to false (returns to Normal Mode); restore the Normal operating frequency, band and step size; Display "Saved!! for 1 second; and, refresh the frequency display.
 
     if (pressDuration >= 2000) {  // long press >2000 ms: save cal or defaults
-      if (CalMode) {  
-        EEPROM.put(EE_PPB, ppb);  // if Calibration Mode store ppb to EEPROM, toggle CalMode to false, restore normal mode frequency and band
+      if (CalMode) {              // if Calibration mode, save new ppb to EEPROM
+        EEPROM.put(EE_PPB, ppb);
         si5351.init(SI5351_CRYSTAL_LOAD_8PF, 0, ppb);  // reinit with new ppb
         CalMode = false;
         Freq1 = tmpFreq;
         Band = tmpBand;
-        sa = tmpsa;
-        deltaFreq = getStep((uint8_t)sa);
+        stepIndex = tmpstepIndex;
+        deltaFreq = getStep((uint8_t)stepIndex);
         SetFreq(Band, Freq1);
-      } else {  // if normal mode store user-defined startup frequency into EEPROM
-        D1.freq = Freq1;
-        D1.Band = Band;
-        D1.sa = sa;
-        EEPROM.put(EE_ADDR, D1);
+      } else {  // if Normal mode, save new default startup freq to EEPROM
+        eepromFreq.freq = Freq1;
+        eepromFreq.Band = Band;
+        eepromFreq.stepIndex = stepIndex;
+        EEPROM.put(EE_ADDR, eepromFreq);
       }
-      display.clearDisplay();  // flash "Saved!" on display and refresh frequency display
+      display.clearDisplay();  // display "Saved!" after either save to EEPROM
       display.setTextSize(2);
       display.setCursor(24, 10);
       display.print(F("Saved!"));
       display.display();
       delay(1000);
-      Display_Freq(Freq1);
+      Display_Freq(Freq1);              // restore normal frequency display
 
 ![Calibration Mode Display](https://github.com/kp4md/TunaTinS/blob/main/IMG_6385.JPG)
