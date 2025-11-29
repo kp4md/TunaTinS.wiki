@@ -1,5 +1,5 @@
 # Tuna Tin S QRP – Quick Reference Card
-**Version 2.2 – Arduino Nano + SSD1306**
+**Version 2.2.1 – Arduino Nano + SSD1306**
 
 ***
 
