@@ -153,7 +153,7 @@ The OLED display shows:
 ## Normal Frequency Digit Adjust Encoder Mode Display
 * 40m Freq (kHz) <- top line (band name)
 * .              <- small dot shows Digit Adjust Encoder Mode
-* 7030.000       <- large frequency display
+* 7030.000       <- large frequency display with an underline cursor below the digit that is being adjusted
 * Step 1 kHz     <- bottom line (step size)
 
 ![Normal Frequency Digit Adjust Encoder Mode Display](https://github.com/kp4md/TunaTinS/blob/main/IMG_6380.JPG)
@@ -169,7 +169,7 @@ The OLED display shows:
 ## Calibration Mode
 * Calibrate 102200 ppb <- top line shows current calibration factor
 * .                    <- small dot shows Digit Adjust Encoder Mode
-* 9998.978             <- large frequency reference
+* 9998.978             <- large frequency display with an underline cursor below the digit that is being adjusted
 * Step 1 Hz            <- bottom line (step size)
 
 ![Calibration Mode](https://github.com/kp4md/TunaTinS/blob/main/IMG_6385.JPG)
