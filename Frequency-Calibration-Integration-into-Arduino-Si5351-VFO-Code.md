@@ -18,7 +18,7 @@ The better practice described here eliminates those extra tasks and increases us
 
 ## The Solution implemented in this TunaTinS_v2.2.1 sketch.
 
-Here below is the added code using a 10.000000 MHz frequency counter or signal source, with references to lines in the [TunaTinS_v2.2.1 sketch](https://github.com/kp4md/TunaTinS/releases/download/v2.2/TunaTinS_v2.2.1.ino).
+Here below is the added code for use with a receiver tuned to WWV or other accurate 10 MHz source or a frequency counter, with references to lines in the [v2.2.1 sketch](https://github.com/kp4md/TunaTinS/releases).
 
 ### Line 20:
 
