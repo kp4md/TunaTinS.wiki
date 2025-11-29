@@ -94,7 +94,7 @@ While in Calibration mode, calculate the ppb correction factor from the display 
 
 ### Lines 368-377 and 384-390:
 
-When the Si5351 output frequency is exactly 10.000000 MHz, the user presses the encoder button longer than 2 seconds while in Calibrate mode to: save the ppb correction factor into EEPROM memory; re-initialize the Si5351 with the new ppb value; toggle the CalMode flag to false (returns to Normal Mode); restore the Normal operating frequency, band and step size; Display "Saved!! for 1 second; and, refresh the frequency display.
+When the Si5351 output frequency is exactly 10.000000 MHz, the user presses the encoder button longer than 2 seconds while in Calibrate mode to: save the ppb correction factor into EEPROM memory; re-initialize the Si5351 with the new ppb value; toggle the CalMode flag to false (returns to Normal Mode); restore the Normal operating frequency, band and step size; Display "Saved!" for 1 second; and, refresh the frequency display.
 
     if (pressDuration >= 2000) {  // long press >2000 ms: save cal or defaults
       if (CalMode) {              // if Calibration mode, save new ppb to EEPROM
