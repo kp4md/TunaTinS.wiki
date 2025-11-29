@@ -6,7 +6,7 @@
 
 1. Download the Arduino IDE from [arduino.cc/en/download](https://www.arduino.cc/en/software/) for your operating system and install it 
 
-1. Download Arduino Sketch from [GitHub](https://github.com/kp4md/TunaTinS/releases/download/v2.2/TunaTinS_v2.2.ino) to a folder on your computer
+1. Download Arduino Sketch from [GitHub](https://github.com/kp4md/TunaTinS/releases/download/v2.2.1/TunaTinS_v2.2.1.ino) to a folder on your computer
 
 1. Plug a Mini-USB data cable into the Nano and the other end to a USB port on the computer
 
