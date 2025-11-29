@@ -1,5 +1,5 @@
 # Hardware Diagrams
-The Tuna Tin S transmitter is comprised of two circuits:
+The original Tuna Tin S transmitter is comprised of two circuits:
 
 * an Arduino Nano microcontroller, EC11 rotary encoder, a 128x64 pixel OLED digital frequency readout, and an Si5351 frequency synthesizer module.
 
