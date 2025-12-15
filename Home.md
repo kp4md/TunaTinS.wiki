@@ -1,6 +1,6 @@
 Welcome to the TunaTinS wiki!
 
-# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.2.1 with 10 MHz Calibration
+# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.3.0 with 10 MHz Calibration
 ## Arduino Nano VFO sketch for Bob Fontana AK3Y's Tuna Tin S QRPp CW Transmitter or a Stand-alone VFO
 
 This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy (CW) transmitter designed by Bob Fontana, AK3Y. The full circuit description and construction details are published in December 2020 QST Journal with an update in the September 2022 issue https://www.arrl.org/qst .
@@ -10,15 +10,15 @@ This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy
 ## Original Arduino Nano Sketch
 The original Arduino sketch code set up the Si5351 module for operation within one frequency band. An encoder switch allowed selection of frequency and tuning steps within that one band. The author's original Arduino sketch codes are accessible to ARRL members in the https://www.arrl.org/qst-in-depth archive. The Arduino IDE originally required installation of the Adafruit SSD1306 (Adafruit_SSD1306.h) and the Adafruit Si5351 (Adafruit_SI5351.h) Libraries to compile this sketch.
 
-Our updated version 2.2.1 Arduino Nano sketch described below is based on Fontana's original code with the enhancements enumerated below.
+Our updated version 2.3.0 Arduino Nano sketch described below is based on Fontana's original code with the enhancements enumerated below.
 
-## Required Libraries for TunaTinS_v2.2.1 Sketch
+## Required Libraries for TunaTinS_v2.3.0 Sketch
 The Arduino IDE requires installation of the [Adafruit SSD_1306 library](https://github.com/adafruit/Adafruit_SSD1306) and NT7S's [Etherkit Si5351 library](https://github.com/etherkit/Si5351Arduino) from its Library Manager to compile the sketch.  The Upload Procedure for the libraries and sketch is posted [in the Wiki](https://github.com/kp4md/TunaTinS/wiki/Arduino-Upload-Procedure)
 
 ***
 
 # Arduino Nano Si5351 VFO Sketch – User Instruction Guide
-## Version 2.2.1 – for Arduino Nano with SSD1306 OLED Display and Integrated 10 MHz Frequency Calibration
+## Version 2.3.0 – for Arduino Nano with SSD1306 128x64 OLED Display and Integrated 10 MHz Frequency Calibration
 Original design: Bob Fontana AK3Y
 Optimizations & revisions: Carol Milazzo KP4MD
 
@@ -38,6 +38,7 @@ The Tuna Tin S v2.2.1 is a compact, Arduino-based QRP transmitter with:
 1. Each frequency band retains its last used frequency in memory while powered up.
 1. The user may define and store a default startup frequency in non-volatile EEPROM memory.
 1. The EEPROM memory retains the stored data even when the power is off.
+1. Straight key or iambic keyer adjustable from 8 wpm to 40 wpm.
 
 This guide explains how to operate the device, use the encoder, adjust frequency and step size,
 and save settings.
@@ -88,15 +89,15 @@ The OLED display shows:
 
 ## Calibration Mode (CalMode = true)
 1. The frequency tolerance of the Si5351 module’s quartz crystal may normally result in 1-2 kHz frequency error at 10 MHz. If desired, you may correct that error to 0.1 ppm across its entire frequency range (1 Hz at 10 MHz) using this procedure and a receiver tuned to WWV or other accurate 10 MHz frequency source, or an accurate frequency counter or spectrum analyzer.
-1. Enter calibration mode with a medium press (0.5 – 2 s) on the encoder button.  Entering Calibration mode resets the ppb value to zero and the frequency display to 10000.000 kHz.
+1. Enter calibration mode with a long press (1.5 – 3 s) on the encoder button.  Entering Calibration mode resets the ppb value to zero and the frequency display to 10000.000 kHz.
 1. The top display line shows the current calibration value in ppb. You adjust the encoder to determine the ppb value needed to compensate for the Si5351 quartz crystal frequency error.
 1. Connect an appropriate 50 ohm dummy load or attenuator to the Tuna Tin S output connector.
 1. Tune a nearby receiver to WWV or another accurate frequency reference on 10 MHz, or feed the Tuna TIn S output through an attenuator to an accurately calibrated frequency counter or spectrum analyzer.
 1. Move the slide switch to the Xmit position to enable the Si5351 synthesizer.
 1. If using a nearby receiver, listen for the heterodyne tone in the receiver and adjust the encoder until you hear the zero beat of the Si5351 synthesizer against WWV or the reference 10 MHz signal. If using a frequency counter or spectrum analyzer, rotate the encoder to adjust calibration value until you achieve a 10.000000 MHz frequency reading. Toggle the encoder between digit adjust and digit select modes as needed for fine adjustment.
 1. Disable the Si5351 synthesizer with the slide switch
-1. **Long press (>2 s)** the encoder button to store the calibration factor permanently and exit to normal operating mode.  
-**A medium press (0.5 – 2 s)** toggles to normal operating mode without saving the ppb value. Toggling back to calibration mode will again reset the ppb value to zero and the display frequency to 10000.000 kHz.
+1. **Very long press (>3 s)** the encoder button to store the calibration factor permanently and exit to normal operating mode.  
+**A Long press (1.5 – 3 s)** toggles to normal operating mode without saving the ppb value. Toggling back to calibration mode will again reset the ppb value to zero and the display frequency to 10000.000 kHz.
 1. As the Si5351 reference crystal is not temperature compensated, after calibration the Si5351 frequency may normally vary within 1-2 Hz at 10 MHz due to changes in ambient temperature.
 
 ***
@@ -113,7 +114,7 @@ The OLED display shows:
 ***
 
 # Saving User Defaults
-## Long Press >2s (encoder button) in normal mode: saves the current
+## Long Press >3s (encoder button) in normal mode: saves the current
 * Frequency
 * Band
 * Step size
@@ -134,11 +135,17 @@ The OLED display shows:
 
 # Button Press Summary
 ## Press Duration                              Action
-**< 500 ms (short)**            Toggle Encoder Mode (digit select ↔ digit adjust)
+**< 500 ms (short)** →             Toggle Encoder Mode (digit select ↔ digit adjust)
 
-**500 – 2000 ms (medium)**      Toggle Normal Mode ↔ Calibration Mode
+**500 – 1500 ms (medium)** →       Toggle Straight Key Mode ↔ Iambic Keyer Mode
 
-**> 2000 ms (long)**            Save user default startup frequency (if in Normal Mode) ↔ Save calibration factor and return to Normal Mode (if in Calibration Mode)
+**Press, hold and rotate** → Adjust Keyer speed (only in Iambic Keyer Mode)
+
+**1500 – 3000 ms (long)** →       Toggle Normal Mode ↔ Calibration Mode
+
+**> 3000 ms (very long)** →             Save user default startup frequency (if in Normal Mode) ↔ Save calibration factor and return to Normal Mode (if in Calibration Mode)
+
+
 
 ***
 
@@ -192,7 +199,7 @@ The OLED display shows:
 ***
 
 # Version Info
-## Sketch Version: v2.2.1 (27Nov2025)
+## Sketch Version: v2.3.0 (07Dec2025)
 ## Optimizations:
 1. Reduced RAM usage (PROGMEM for strings/arrays)
 1. Faster ISR for rotary encoder
