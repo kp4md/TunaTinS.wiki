@@ -188,6 +188,11 @@ The OLED display shows:
 
 ***
 
+## Video Demonstration of Arduino Nano Sketch v2.3.0
+[![Tuna Tin S Arduino Sketch v2.3.0 Demo](https://img.youtube.com/vi/lrAfUIrIkaY/0.jpg)](https://www.youtube.com/watch?v=lrAfUIrIkaY)
+
+***
+
 # Notes & Tips
 1. Safe Frequency Range: Avoid setting frequencies outside 4 kHz – 225 MHz
 1. EEPROM Writes: Frequent saving can wear out EEPROM; only saves on long press
