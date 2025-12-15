@@ -1,5 +1,5 @@
 # Tuna Tin S QRP – Quick Reference Card
-**Version 2.2.1 – Arduino Nano + SSD1306**
+**Version 2.3.1 – Arduino Nano + SSD1306**
 
 ***
 
@@ -7,8 +7,9 @@
 **Action Mode / Effect**
 * **Rotate** →               Adjust Digit / Select Digit (depends on Encoder Mode)
 * **Short Press <500 ms** →   Toggle Encoder Mode (Digit Select ↔ Digit Adjust)
-* **Medium Press 0.5–2 s** →   Toggle Calibration Mode ↔ Normal Operation Mode
-* **Long Press >2 s** →       Save calibration (Calibration Mode) or user-defined default startup frequency (Normal Mode)
+* **Medium Press 500-1500 ms** →   Toggle Straight Key ↔ Iambic Keyer Mode
+* **Long Press 1.5–3 s** →   Toggle Calibration Mode ↔ Normal Operation Mode
+* **Very Long Press >3 s** →       Save calibration (Calibration Mode) or user-defined default startup frequency (Normal Mode)
 
 ***
 
