@@ -8,6 +8,7 @@
 * **Rotate** →               Adjust Digit / Select Digit (depends on Encoder Mode)
 * **Short Press <500 ms** →   Toggle Encoder Mode (Digit Select ↔ Digit Adjust)
 * **Medium Press 500-1500 ms** →   Toggle Straight Key ↔ Iambic Keyer Mode
+* **Press, hold and rotate** → Adjust Keyer speed (only in Iambic Keyer Mode)
 * **Long Press 1.5–3 s** →   Toggle Calibration Mode ↔ Normal Operation Mode
 * **Very Long Press >3 s** →       Save calibration (Calibration Mode) or user-defined default startup frequency (Normal Mode)
 
@@ -23,11 +24,19 @@
 
 ***
 
+## Keyer Select Mode
+**Medium press (0.5-1.5s)** →  Toggles between Straight Key Mode and Iambic Keyer Mode
+
+## Keyer Adjust Mode
+**Press, hold and rotate** → Adjusts iambic keyer speed between 8 wpm and 40 wpm
+
+***
+
 ## Calibration Mode
-* **Enter: Medium press (0.5–2s)** →  Initializes ppb to zero and the OLED display to 10000.000 kHz. The top line shows: Calibrate 0 ppb.
+* **Enter: Long press (1.5–3s)** →  Initializes ppb to zero and the OLED display to 10000.000 kHz. The top line shows: Calibrate 0 ppb.
 * **Rotate** → adjust calibration for zero beat in receiver or 10.000000 MHz on frequency counter.
-* **Long press (>2s)** → save new ppb to EEPROM, apply it to the Si5351, and return to normal operating mode.
-* **Exit → medium press (0.5-2s)** →  to toggle back to normal operating mode without storing the new ppb value.
+* **Very long press (>3s)** → save new ppb to EEPROM, apply it to the Si5351, and return to normal operating mode.
+* **Exit → Long press (1.5-3s)** →  to toggle back to normal operating mode without storing the new ppb value.
 
 ***
 
@@ -43,8 +52,8 @@
 * 6 →  10 Hz
 * 7 →  1 Hz
 
-* **Band Indices (0–14):** 2200, 630, 160, 80, 60, 40, 30, 20, 17, 15, 12, 10, 6, 2, 1.25 meters
-* **60m Band** uses 5 predefined FCC channels (5332–5405 kHz) for USA
+* **Band Indices (0–15):** 2200, 630, 160, 80, 60 (Channel mode), 60, 40, 30, 20, 17, 15, 12, 10, 6, 2, 1.25 meters
+* **60m Band** uses Channel mode for 5 predefined FCC channels (5332–5405 kHz) or Frequency mode for WRC-15 5351.5-5366.5 Hz band
 
 ***
 
@@ -58,10 +67,10 @@
 
 **Normal Mode (40m, 1 kHz step)**
 
-* 40m Freq (kHz) <- top line (band name)
+* 40m Freq (kHz) <- top line (band name) & TX or RX
 * . <- small dot shows Digit Adjust Encoder Mode
 * 7030.000 <- large frequency display
-* Step 1 kHz <- bottom line (step size)
+* Step 1 kHz <- bottom line (step size) & Straight Key or Keyer Speed
 
 **Calibration Mode**
 
@@ -70,12 +79,12 @@
 * 9998.978 <- large frequency reference
 * Step 1 Hz <- bottom line (step size)
 
-**60m Band (Channel 1)**
+**60m Band (Channel mode)**
 
-* 60m Freq (kHz) <- top line (band name)
+* 60m Freq (kHz) <- top line (band name) & TX or RX
 * . <- small dot shows Channel Selection Encoder Mode
 * 5332.000 <- large frequency display
-* Channel 1 <- bottom line (Channel #)
+* Channel 1 <- bottom line (Channel #) & Straight Key or Keyer Speed
 
 ***
 
@@ -88,8 +97,8 @@
 
 ## EEPROM & Defaults
 
-* User-defined frequency, band, and step saved to EEPROM on long press in Normal Mode
-* Calibration (ppb) saved to EEPROM on long press in Calibration Mode
+* User-defined frequency, band, and step saved to EEPROM on very long press in Normal Mode
+* Calibration (ppb) saved to EEPROM on very long press in Calibration Mode
 * Auto-loaded on power-up
 
 ***
@@ -97,13 +106,13 @@
 ## Frequency Limits
 
 * Normal bands: 4 kHz – 225 MHz
-* 60m Band: predefined FCC channels 1–5 for USA
-* Step 0 → changes band
+* 60m Band: predefined FCC channels 1–5 for USA or continuous tuning for WRC-15 5351.5-5366.5 kHz band
+* Step size 0 → changes band
 
 ***
 
 This provides a complete operational reference without consulting the full manual.
 
-**16 November 2025**
+**15 December 2025**
 
 **Contact Carol Milazzo at kp4md@arrl.net**
