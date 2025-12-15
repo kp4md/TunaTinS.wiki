@@ -13,6 +13,12 @@ The NMØS Class E filter design tool is available at [Class E Design Spreadsheet
 
 ***
 
+# Arduino Simulator TunaTinS_v2.3.1
+
+[![Arduino Simulator](https://github.com/kp4md/TunaTinS/blob/main/TunaTinS_v2.3.0_Sim.png)](https://wokwi.com/projects/450424744990819329)
+
+***
+
 # Project Schematic Diagram
 
 In our project we use an SPDT slide switch SW1 to control a DPDT relay K1 that switches the antenna connector between this transmitter and an external receiver.  
