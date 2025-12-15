@@ -1,6 +1,6 @@
 Welcome to the TunaTinS wiki!
 
-# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.3.0 with 10 MHz Calibration and Iambic Keyer
+# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.3.1 with 10 MHz Calibration and Iambic Keyer
 ## Arduino Nano VFO sketch for Bob Fontana AK3Y's Tuna Tin S QRPp CW Transmitter or a Stand-alone VFO
 
 This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy (CW) transmitter designed by Bob Fontana, AK3Y. The full circuit description and construction details are published in December 2020 QST Journal with an update in the September 2022 issue https://www.arrl.org/qst .
@@ -10,15 +10,15 @@ This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy
 ## Original Arduino Nano Sketch
 The original Arduino sketch code set up the Si5351 module for operation within one frequency band. An encoder switch allowed selection of frequency and tuning steps within that one band. The author's original Arduino sketch codes are accessible to ARRL members in the https://www.arrl.org/qst-in-depth archive. The Arduino IDE originally required installation of the Adafruit SSD1306 (Adafruit_SSD1306.h) and the Adafruit Si5351 (Adafruit_SI5351.h) Libraries to compile this sketch.
 
-Our updated version 2.3.0 Arduino Nano sketch described below is based on Fontana's original code with the enhancements enumerated below.
+Our updated version 2.3.1 Arduino Nano sketch described below is based on Fontana's original code with the enhancements enumerated below.
 
-## Required Libraries for TunaTinS_v2.3.0 Sketch
+## Required Libraries for TunaTinS_v2.3.1 Sketch
 The Arduino IDE requires installation of the [Adafruit SSD_1306 library](https://github.com/adafruit/Adafruit_SSD1306) and NT7S's [Etherkit Si5351 library](https://github.com/etherkit/Si5351Arduino) from its Library Manager to compile the sketch.  The Upload Procedure for the libraries and sketch is posted [in the Wiki](https://github.com/kp4md/TunaTinS/wiki/Arduino-Upload-Procedure)
 
 ***
 
 # Arduino Nano Si5351 VFO Sketch – User Instruction Guide
-## Version 2.3.0 – for Arduino Nano with SSD1306 128x64 OLED Display and Integrated 10 MHz Frequency Calibration and Keyer
+## Version 2.3.1 – for Arduino Nano with SSD1306 128x64 OLED Display and Integrated 10 MHz Frequency Calibration and Keyer
 Original design: Bob Fontana AK3Y
 Optimizations & revisions: Carol Milazzo KP4MD
 
@@ -26,7 +26,7 @@ Optimizations & revisions: Carol Milazzo KP4MD
 
 ## Overview
 
-The Tuna Tin S v2.3.0 is a compact, Arduino-based low power telegraphy transmitter with:
+The Tuna Tin S v2.3.1 is a compact, Arduino-based low power telegraphy transmitter with:
 
 1. Si5351 frequency synthesizer
 1. OLED display (128×64, SSD1306)
@@ -107,9 +107,14 @@ The OLED display shows:
 * 1 Hz, 10 Hz, 100 Hz, 1 kHz, 10 kHz, 100 kHz, 1 MHz, and Band change
 ## Frequency Limits:
 * 4 kHz – 225 MHz (60m band uses the five FCC allocated channels for USA)
-## 60m Band:
+## 60m Band (Channel or Tuning Mode):
+
+**Channel Mode**
 * The five FCC allocated channels are stored in ChanArrayPROG
 * Encoder rotates through channel indices (1–5)
+
+**Tuning Mode**
+* For tuning the WRC-15 5351.5 - 5366.5 kHz band
 
 ***
 
@@ -199,7 +204,7 @@ The OLED display shows:
 ***
 
 # Version Info
-## Sketch Version: v2.3.0 (07Dec2025)
+## Sketch Version: v2.3.1 (15Dec2025)
 ## Optimizations:
 1. Reduced RAM usage (PROGMEM for strings/arrays)
 1. Faster ISR for rotary encoder
