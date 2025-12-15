@@ -1,6 +1,6 @@
 Welcome to the TunaTinS wiki!
 
-# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.3.0 with 10 MHz Calibration
+# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.3.0 with 10 MHz Calibration and Iambic Keyer
 ## Arduino Nano VFO sketch for Bob Fontana AK3Y's Tuna Tin S QRPp CW Transmitter or a Stand-alone VFO
 
 This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy (CW) transmitter designed by Bob Fontana, AK3Y. The full circuit description and construction details are published in December 2020 QST Journal with an update in the September 2022 issue https://www.arrl.org/qst .
@@ -18,7 +18,7 @@ The Arduino IDE requires installation of the [Adafruit SSD_1306 library](https:/
 ***
 
 # Arduino Nano Si5351 VFO Sketch – User Instruction Guide
-## Version 2.3.0 – for Arduino Nano with SSD1306 128x64 OLED Display and Integrated 10 MHz Frequency Calibration
+## Version 2.3.0 – for Arduino Nano with SSD1306 128x64 OLED Display and Integrated 10 MHz Frequency Calibration and Keyer
 Original design: Bob Fontana AK3Y
 Optimizations & revisions: Carol Milazzo KP4MD
 
@@ -26,7 +26,7 @@ Optimizations & revisions: Carol Milazzo KP4MD
 
 ## Overview
 
-The Tuna Tin S v2.2.1 is a compact, Arduino-based QRP transmitter with:
+The Tuna Tin S v2.3.0 is a compact, Arduino-based low power telegraphy transmitter with:
 
 1. Si5351 frequency synthesizer
 1. OLED display (128×64, SSD1306)
@@ -47,7 +47,7 @@ and save settings.
 
 ## Notes
 1. NT7S’s Etherkit Si5351 library  automates the PLL setup and offers continuous RF spectrum coverage from 4 kHz through 225 MHz.
-1. The encoder serves multiple functions. **Rotation** adjusts a frequency digit or step size. **One quick tap (<0.5s)** alternates the encoder between digit select and digit adjust modes. **A medium press (0.5-2s)** toggles between normal operating mode and calibration mode. **A long press (>2s)** saves the displayed frequency as a user-defined startup frequency (in normal mode) or saves the displayed ppb crystal correction factor (in calibration node) into non-volatile EEPROM.
+1. The encoder serves multiple functions. **Rotation** adjusts a frequency digit or step size. **One quick tap (<0.5s)** alternates the encoder between digit select and digit adjust modes. **A medium press (0.5-1.5s)** toggles between straight key and iambic keyer modes.  **Press, hold and rotate** → adjusts Keyer speed (only in Iambic Keyer Mode).  **A long press (1.5-3s)** toggles between normal operating mode and calibration mode. **A long press (>3s)** saves the displayed frequency as a user-defined startup frequency (in normal mode) or saves the displayed ppb crystal correction factor (in calibration node) into non-volatile EEPROM.
 1. The tuning steps are: Band change, 1 MHz, 100 kHz, 10 kHz, 1 kHz, 100 Hz, 10 Hz and 1 Hz, in either direction. The 60m band tuning steps through the USA's five discrete 5 MHz channels.
 1. The integrated frequency calibration function permits setting the crystal correction factor to 0.1 ppm and saves it into non-volatile EEPROM.
 
@@ -65,10 +65,10 @@ and save settings.
 
 # Display Information
 The OLED display shows:
-1. Top Line shows Band Name (in Normal Operating Mode) or Calibrate XXXX ppb (in Calibration Mode).
+1. Top Line shows Band Name (in Normal Operating Mode) or Calibrate XXXX ppb (in Calibration Mode), and "RX" in receive mode or "TX" in transmit mode.
 1. Encoder Position Dot indicates which display line is active: the Frequency or the Step Size.
 1. Frequency in kHz (large text)
-1. Bottom Line shows the Step Size or 60m Channel
+1. Bottom Line shows the Step Size or 60m Channel, and "StKey" in Straight Key mode or "XXwpm" in Iambic Keyer mode.
 
 ***
 
