@@ -1,9 +1,9 @@
 # Hardware Diagrams
 The original Tuna Tin S transmitter is comprised of two circuits:
 
-* an Arduino Nano microcontroller, EC11 rotary encoder, a 128x64 pixel OLED digital frequency readout, and an Si5351 frequency synthesizer module.
-
-(Arduino pin D8 is grounded to enable the Si5351 synthesizer during transmission and ungrounded to mute the Si5351 during reception); 
+* an Arduino Nano microcontroller, EC11 rotary encoder, a 128x64 pixel OLED digital frequency readout, and an Si5351 frequency synthesizer module.  
+(Not shown: Arduino Nano pin D8 is grounded to enable the Si5351 synthesizer during transmission and ungrounded to mute the Si5351 during reception.
+Arduino Nano pins D5 and D6 are keyed to ground through the dash and dot paddle contacts.); 
 
 ![Synthesizer Block Diagram](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSBlockDiagram.jpg) ![Synthesizer Module Connections](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSSynthBoardDiagram.jpg)
 * and an IRF510 MOSFET RF power amplifier with a 7 MHz Class E output filter network. The typical power output is 0.5 watts.  The Tuna Tin S transmitter requires distinct output filter network component values for operation on each frequency band.
