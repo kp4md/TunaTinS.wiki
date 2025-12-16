@@ -87,6 +87,14 @@ The OLED display shows:
 ### Digit Select Mode (EncMode = true)
 1. Rotate the encoder to select the active digit / step size for fine adjustments. The Step size appears in the bottom display line and as an underline cursor under the digit being tuned.
 
+## Keyer Select Mode
+
+**A medium press (0.5 - 1.5 s) on the encoder button** toggles the keyer mode between Straight Key and Iambic Keyer.  The Keyer Mode indicator in the lower right hand corner of the OLED display will read "StKey" for Straight Key or "XXwpm", showing the speed setting of the iambic keyer.  
+
+### Keyer Speed Adjustment
+
+**Press, hold, and rotate the encoder** to adjust the iambic keyer to the desired speed between 8 wpm and 40 wpm.
+
 ## Calibration Mode (CalMode = true)
 1. The frequency tolerance of the Si5351 module’s quartz crystal may normally result in 1-2 kHz frequency error at 10 MHz. If desired, you may correct that error to 0.1 ppm across its entire frequency range (1 Hz at 10 MHz) using this procedure and a receiver tuned to WWV or other accurate 10 MHz frequency source, or an accurate frequency counter or spectrum analyzer.
 1. Enter calibration mode with a long press (1.5 – 3 s) on the encoder button.  Entering Calibration mode resets the ppb value to zero and the frequency display to 10000.000 kHz.
@@ -158,6 +166,7 @@ The OLED display shows:
 1. Slide switch input on TR_Pin
 1. When activated (LOW): Si5351 output enabled and switches the antenna to the transmitter.
 1. When deactivated (HIGH): Si5351 output disabled and switches the antenna to an external receiver.
+1. The T-R indicator in the upper right hand corner of the OLED display indicates the status of this switch as "TX" or "RX" 
 
 ***
 
