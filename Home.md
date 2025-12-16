@@ -127,7 +127,7 @@ The OLED display shows:
 ***
 
 # Saving User Defaults
-## Long Press >3s (encoder button) in normal mode: saves the current
+## Very Long Press >3s (encoder button) in normal mode: saves the current
 * Frequency
 * Band
 * Step size
