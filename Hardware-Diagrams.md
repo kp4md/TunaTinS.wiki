@@ -13,8 +13,9 @@ The NMØS Class E filter design tool is available at [Class E Design Spreadsheet
 
 ***
 
-# Arduino Simulator TunaTinS_v2.3.1
+# Interactive Arduino Simulator TunaTinS_v2.3.1
 
+Click the image to enter the simulator.  Click the green arrow icon to start the simulation.
 [![Arduino Simulator](https://github.com/kp4md/TunaTinS/blob/main/TunaTinS_v2.3.0_Sim.png)](https://wokwi.com/projects/450424744990819329)
 
 ***
