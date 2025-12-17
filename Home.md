@@ -172,20 +172,20 @@ The OLED display shows:
 
 # Display Examples
 ## Normal Frequency Digit Adjust Encoder Mode Display
-* 40m Freq (kHz) <- top line (band name)
+* 40m Freq (kHz) <- top line (band name) & RX (Receive Mode)
 * .              <- small dot shows Digit Adjust Encoder Mode
 * 7030.000       <- large frequency display with an underline cursor below the digit that is being adjusted
-* Step 1 kHz     <- bottom line (step size)
+* Step 1 kHz     <- bottom line (step size) & Iambic Keyer Mode speed 15 wpm
 
-![Normal Frequency Digit Adjust Encoder Mode Display](https://github.com/kp4md/TunaTinS/blob/main/IMG_6380.JPG)
+![Normal Frequency Digit Adjust Encoder Mode Display](https://github.com/kp4md/TunaTinS/blob/main/IMG_6420.JPG)
 
 ## 60m Channel Mode
-* 60m Freq (kHz) <- top line (band name)
+* 60m Freq (kHz) <- top line (band name) & TX (Transmit Mode)
 * .              <- small dot shows Channel Selection Encoder Mode
 * 5332.000       <- large frequency display
-* Channel 1      <- bottom line (Channel #)
+* Channel 1      <- bottom line (Channel #) & Straight Key Mode
 
-![60m Channel Mode](https://github.com/kp4md/TunaTinS/blob/main/IMG_6381.JPG)
+![60m Channel Mode](https://github.com/kp4md/TunaTinS/blob/main/IMG_6417.JPG)
 
 ## Calibration Mode
 * Calibrate 102200 ppb <- top line shows current calibration factor
