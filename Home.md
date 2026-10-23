@@ -56,7 +56,7 @@ and save settings.
 **Press, hold and rotate** → adjusts Keyer speed (only in Iambic Keyer Mode).  
 **A long press (1.5-3s)** → toggles between normal operating mode and calibration mode.  
 **A very long press (>3s)** → saves the displayed frequency as a user-defined startup frequency (in normal mode) or saves the displayed ppb crystal correction factor (in calibration node) into non-volatile EEPROM.
-1. The tuning steps are: Band change, 1 MHz, 100 kHz, 10 kHz, 1 kHz, 100 Hz, 10 Hz and 1 Hz, in either direction. The 60m band tuning steps through the USA's five discrete 5 MHz channels.
+1. The tuning steps are: Band change, 1 MHz, 100 kHz, 10 kHz, 1 kHz, 100 Hz, 10 Hz and 1 Hz, in either direction. The 60CHm band tuning steps through the USA's five discrete 5 MHz channels.
 1. The integrated frequency calibration function permits setting the crystal correction factor to 0.1 ppm and saves it into non-volatile EEPROM.
 
 ***
@@ -66,8 +66,8 @@ and save settings.
 1. Rotate: changes frequency or selects digits, depending on the encoder mode
 1. Press: toggles modes or saves values
 ## Slide Switch (TR_Pin)
-1. When LOW, enables Si5351 output (Transmit) and switches the antenna relay to the transmitter.
-1. When HIGH, disables output (Receive) and switches the antenna relay to an external receiver.
+1. When LOW, switches the antenna relay to the transmitter.
+1. When HIGH, switches the antenna relay to an external receiver.
 
 ***
 
@@ -122,14 +122,14 @@ The OLED display shows:
 ## Step Sizes (user selectable via encoder in Digit Select Mode):
 * 1 Hz, 10 Hz, 100 Hz, 1 kHz, 10 kHz, 100 kHz, 1 MHz, and Band change
 ## Frequency Limits:
-* 4 kHz – 225 MHz (60m band uses the five FCC allocated channels for USA)
+* 4 kHz – 225 MHz (60CHm band uses the five FCC allocated channels for USA)
 ## 60m Band (Channel or Tuning Mode):
 
-**Channel Mode**
-* The five FCC allocated channels are stored in ChanArrayPROG
+**60CHm Channel Mode**
+* The five US FCC allocated channels are stored in ChanArrayPROG
 * Encoder rotates through channel indices (1–5)
 
-**Tuning Mode**
+**60m Tuning Mode**
 * For tuning the WRC-15 5351.5 - 5366.5 kHz band
 
 ***
@@ -172,8 +172,8 @@ The OLED display shows:
 
 # TR (Transmit) Control
 1. Slide switch input on TR_Pin
-1. When activated (LOW): Si5351 output enabled and switches the antenna to the transmitter.
-1. When deactivated (HIGH): Si5351 output disabled and switches the antenna to an external receiver.
+1. When activated (LOW): switches the antenna to the transmitter.
+1. When deactivated (HIGH): switches the antenna to an external receiver.
 1. The T-R indicator in the upper right hand corner of the OLED display indicates the status of this switch as "TX" or "RX" 
 
 ***
@@ -187,8 +187,8 @@ The OLED display shows:
 
 ![Normal Frequency Digit Adjust Encoder Mode Display](https://github.com/kp4md/TunaTinS/blob/main/IMG_6420.JPG)
 
-## 60m Channel Mode
-* 60m Freq (kHz) <- top line (band name) & TX (Transmit Mode)
+## 60CHm Channel Mode
+* 60CHm Freq (kHz) <- top line (band name) & TX (Transmit Mode)
 * .              <- small dot shows Channel Selection Encoder Mode
 * 5332.000       <- large frequency display
 * Channel 1      <- bottom line (Channel #) & Straight Key Mode
