@@ -30,4 +30,6 @@ In the original circuit, one pole of the relay toggled D8 on the Arduino Nano be
 
 # Complete Transmitter Diagram since sketch version 2.3.0
 
+This diagram adds the iambic paddle or straight key input at J2 for the integrated electronic keyer, software keying of the Si5351 output, and a sidetone output for monitoring the sent signal.
+
 <img width="1600" height="480" alt="TunaTinSwithGateDriver_RevE" src="https://github.com/user-attachments/assets/d889a8ac-c443-458b-880b-ac3de0f5fd60" />
