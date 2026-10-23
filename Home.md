@@ -49,13 +49,13 @@ and save settings.
 
 ## Notes
 1. NT7S’s Etherkit Si5351 library  automates the PLL setup and offers continuous RF spectrum coverage from 4 kHz through 225 MHz.
-1. The encoder serves multiple functions. 
-**Rotation** adjusts a frequency digit or step size. 
-**One quick tap (<0.5s)** alternates the encoder between digit select and digit adjust modes. 
-**A medium press (0.5-1.5s)** toggles between straight key and iambic keyer modes.  
+1. The encoder serves multiple functions:  
+**Rotation** → adjusts a frequency digit or step size.  
+**One quick tap (<0.5s)** → alternates the encoder between digit select and digit adjust modes.  
+**A medium press (0.5-1.5s)** → toggles between straight key and iambic keyer modes.  
 **Press, hold and rotate** → adjusts Keyer speed (only in Iambic Keyer Mode).  
-**A long press (1.5-3s)** toggles between normal operating mode and calibration mode. 
-**A very long press (>3s)** saves the displayed frequency as a user-defined startup frequency (in normal mode) or saves the displayed ppb crystal correction factor (in calibration node) into non-volatile EEPROM.
+**A long press (1.5-3s)** → toggles between normal operating mode and calibration mode.  
+**A very long press (>3s)** → saves the displayed frequency as a user-defined startup frequency (in normal mode) or saves the displayed ppb crystal correction factor (in calibration node) into non-volatile EEPROM.
 1. The tuning steps are: Band change, 1 MHz, 100 kHz, 10 kHz, 1 kHz, 100 Hz, 10 Hz and 1 Hz, in either direction. The 60m band tuning steps through the USA's five discrete 5 MHz channels.
 1. The integrated frequency calibration function permits setting the crystal correction factor to 0.1 ppm and saves it into non-volatile EEPROM.
 
