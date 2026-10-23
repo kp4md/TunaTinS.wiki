@@ -31,7 +31,7 @@ The Tuna Tin S v2.3.1 is a compact, Arduino-based low power telegraphy transmitt
 1. Si5351 frequency synthesizer
 1. OLED display (128×64, SSD1306)
 1. EC11 (KY-040) Rotary encoder with push-button
-1. SPDT slide switch input activates a DPDT relay for transmit mode, (one relay pole pulls up the Arduino Nano D8 pin to mute the Si5351 during receive, the other relay pole switches the antenna between the transmitter and an external receiver).  See [our Project Schematic Diagram](https://github.com/kp4md/TunaTinS/wiki/Hardware-Diagrams#project-schematic-diagram).
+1. SPDT slide switch input activates a DPDT relay for transmit mode, (one relay pole switches the antenna between the transmitter and an external receiver. The other relay pole originally pulled up the Arduino Nano D8 pin to mute the Si5351 during receive, but the paddle or straight key now electronically controls the Si5351 output).  See [our Project Schematic Diagram](https://github.com/kp4md/TunaTinS/wiki/Hardware-Diagrams#project-schematic-diagram).
 1. In addition to controlling the Tuna Tin S transmitter frequencies, the software allows the Si5351 to serve as a low-level signal source (Variable Frequency Oscillator) continuously variable from 4 kHz through 225 MHz.
 1. The software incorporates a calibration function that can set the frequency accuracy to 0.1 ppm over the entire 4 kHz to 225 MHz frequency range. The calibration factor is stored in non-volatile EEPROM memory.  The procedure requires a receiver tuned to WWV or another accurate 10 MHz frequency standard, or an accurate frequency counter or spectrum analyzer.
 1. Each of the 15 amateur radio frequency bands from 2200m (137 kHz) through 1.25m (222 MHz) is preset to its QRP CW calling frequency upon power up.
@@ -39,6 +39,7 @@ The Tuna Tin S v2.3.1 is a compact, Arduino-based low power telegraphy transmitt
 1. The user may define and store a default startup frequency in non-volatile EEPROM memory.
 1. The EEPROM memory retains the stored data even when the power is off.
 1. Straight key or iambic keyer adjustable from 8 wpm to 40 wpm.
+1. A 700 Hz sidetone is available on Arduino Nano pin D9
 
 This guide explains how to operate the device, use the encoder, adjust frequency and step size,
 and save settings.
