@@ -7,7 +7,7 @@ Arduino Nano pins D5 and D6 are keyed to ground through the dash and dot paddle 
 
 ![Synthesizer Block Diagram](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSBlockDiagram.jpg) ![Synthesizer Module Connections](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSSynthBoardDiagram.jpg)
 * and an IRF510 MOSFET RF power amplifier with a 7 MHz Class E output filter network. The typical power output is 0.5 watts.  The Tuna Tin S transmitter requires distinct output filter network component values for operation on each frequency band.
-The NMØS Class E filter design tool is available at [Class E Design Spreadsheet](https://4sqrp.com/resource/classie/classie.html) or [this spreadsheet](https://docs.google.com/spreadsheets/d/1SyXx_rcVZvYHGLNGJtvW9o1FNvxYuF-3/). 
+The NMØS Class E filter design tool is available at [Class E Design Spreadsheet](https://4sqrp.com/resource/classie/classie.html) or [this spreadsheet](https://docs.google.com/spreadsheets/d/1SyXx_rcVZvYHGLNGJtvW9o1FNvxYuF-3/).  _**[This original diagram keyed the IRF510 source to ground.  This was changed to software keying of the Si5351 output in Arduino sketch version 2.3.0]**_
 
 ![Tuna Tin S Amplifier Stage](https://github.com/kp4md/TunaTinS/blob/main/TTS-AMP.png) 
 
@@ -24,7 +24,8 @@ The sketch user guide is at [https://github.com/kp4md/TunaTinS/wiki#hardware-con
 # Project Schematic Diagrams
 
 In our project we use an SPDT slide switch SW1 to control a DPDT relay K1 that switches the antenna connector between this transmitter and an external receiver.  
-In the original circuit, one pole of the relay toggled D8 on the Arduino Nano between +5V and ground to disable the Si5351 output during reception.  Starting with firmware version 2.3.0, an iambic paddle or straight key at J2 controls the Si5351 output through software, eliminating an undesired backwave signal.
+In the original circuit, one pole of the relay toggled D8 on the Arduino Nano between +5V and ground to disable the Si5351 output during reception.   
+Starting with firmware version 2.3.0, an iambic paddle or straight key at J2 controls the Si5351 output through software, eliminating an undesired backwave signal.
 
 ![Project Schematic Diagram](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSchematic.png)
 
