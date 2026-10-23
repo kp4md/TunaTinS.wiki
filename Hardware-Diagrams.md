@@ -21,9 +21,13 @@ The sketch user guide is at [https://github.com/kp4md/TunaTinS/wiki#hardware-con
 
 ***
 
-# Project Schematic Diagram
+# Project Schematic Diagrams
 
 In our project we use an SPDT slide switch SW1 to control a DPDT relay K1 that switches the antenna connector between this transmitter and an external receiver.  
-One pole of the relay toggles D8 on the Arduino Nano between +5V and ground to disable the Si5351 output during reception.
+In the original circuit, one pole of the relay toggled D8 on the Arduino Nano between +5V and ground to disable the Si5351 output during reception.  Starting with firmware version 2.3.0, an iambic paddle or straight key at J2 controls the Si5351 output through software, eliminating an undesired backwave signal.
 
 ![Project Schematic Diagram](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSchematic.png)
+
+# Complete Transmitter Diagram since sketch version 2.3.0
+
+<img width="1600" height="480" alt="TunaTinSwithGateDriver_RevE" src="https://github.com/user-attachments/assets/d889a8ac-c443-458b-880b-ac3de0f5fd60" />
