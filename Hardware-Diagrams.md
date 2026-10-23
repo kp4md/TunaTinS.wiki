@@ -2,12 +2,12 @@
 The original Tuna Tin S transmitter is comprised of two circuits:
 
 * an Arduino Nano microcontroller, EC11 rotary encoder, a 128x64 pixel OLED digital frequency readout, and an Si5351 frequency synthesizer module.  
-(Not shown: Arduino Nano pin D8 is grounded to enable the Si5351 synthesizer during transmission and ungrounded to mute the Si5351 during reception.
-Arduino Nano pins D5 and D6 are keyed to ground through the dash and dot paddle contacts.); 
+(Not shown: Arduino Nano pin D8 was grounded to enable the Si5351 synthesizer during transmission and ungrounded to mute the Si5351 during reception.)
+**_[Starting with sketch TunaTinS_v2.3.0, Arduino Nano pins D5 and D6 are keyed to ground through the dash and dot paddle contacts and the Si5351 output is keyed through software.]_**; 
 
 ![Synthesizer Block Diagram](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSBlockDiagram.jpg) ![Synthesizer Module Connections](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSSynthBoardDiagram.jpg)
 * and an IRF510 MOSFET RF power amplifier with a 7 MHz Class E output filter network. The typical power output is 0.5 watts.  The Tuna Tin S transmitter requires distinct output filter network component values for operation on each frequency band.
-The NMØS Class E filter design tool is available at [Class E Design Spreadsheet](https://4sqrp.com/resource/classie/classie.html) or [this spreadsheet](https://docs.google.com/spreadsheets/d/1SyXx_rcVZvYHGLNGJtvW9o1FNvxYuF-3/).  _**[This original diagram keyed the IRF510 source to ground.  This was changed to software keying of the Si5351 output in Arduino sketch version 2.3.0]**_
+The NMØS Class E filter design tool is available at [Class E Design Spreadsheet](https://4sqrp.com/resource/classie/classie.html) or [this spreadsheet](https://docs.google.com/spreadsheets/d/1SyXx_rcVZvYHGLNGJtvW9o1FNvxYuF-3/).  _**[This original diagram keyed the IRF510 source to ground.  This was changed to software keying of the Si5351 output in Arduino sketch version 2.3.0.]**_
 
 ![Tuna Tin S Amplifier Stage](https://github.com/kp4md/TunaTinS/blob/main/TTS-AMP.png) 
 
