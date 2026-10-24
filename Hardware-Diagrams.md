@@ -3,7 +3,7 @@ The original Tuna Tin S transmitter is comprised of two circuits:
 
 * an Arduino Nano microcontroller, EC11 rotary encoder, a 128x64 pixel OLED digital frequency readout, and an Si5351 frequency synthesizer module.  
 (Not shown: Arduino Nano pin D8 was grounded to enable the Si5351 synthesizer during transmission and ungrounded to mute the Si5351 during reception.)
-**_[Starting with sketch TunaTinS_v2.3.0, Arduino Nano pins D5 and D6 are keyed to ground through the dash and dot paddle contacts and the Si5351 output is keyed through software.]_**; 
+**_[Starting with sketch TunaTinS_v2.3.0, Arduino Nano pins D5 and D6 are keyed to ground through the dash and dot paddle contacts and the Si5351 output is keyed through software instead of through Arduino pin D8.]_**; 
 
 ![Synthesizer Block Diagram](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSBlockDiagram.jpg) ![Synthesizer Module Connections](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSSynthBoardDiagram.jpg)
 * and an IRF510 MOSFET RF power amplifier with a 7 MHz Class E output filter network. The typical power output is 0.5 watts.  The Tuna Tin S transmitter requires distinct output filter network component values for operation on each frequency band.
@@ -25,7 +25,7 @@ The sketch user guide is at [https://github.com/kp4md/TunaTinS/wiki#hardware-con
 
 In our project we use an SPDT slide switch SW1 to control a DPDT relay K1 that switches the antenna connector between this transmitter and an external receiver.  
 In the original circuit, one pole of the relay toggled D8 on the Arduino Nano between +5V and ground to disable the Si5351 output during reception.   
-Starting with firmware version 2.3.0, an iambic paddle or straight key at J2 controls the Si5351 output through software, eliminating an undesired backwave signal.
+_**[Starting with firmware version 2.3.0, an iambic paddle or straight key at J2 controls the Si5351 output through software instead of Arduino pin D8, eliminating an undesired backwave signal.]**_
 
 ![Project Schematic Diagram](https://github.com/kp4md/TunaTinS/blob/main/TunaTinSchematic.png)
 
