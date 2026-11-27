@@ -1,6 +1,6 @@
 Welcome to the TunaTinS wiki!
 
-# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.3.1 with 10 MHz Calibration and Iambic Keyer
+# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.3.2 with 10 MHz Calibration and Iambic Keyer
 ## Arduino Nano VFO sketch for Bob Fontana AK3Y's Tuna Tin S QRPp CW Transmitter or a Stand-alone VFO
 
 This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy (CW) transmitter designed by Bob Fontana, AK3Y. The full circuit description and construction details are published in December 2020 QST Journal with an update in the September 2022 issue https://www.arrl.org/qst .
@@ -10,15 +10,15 @@ This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy
 ## Original Arduino Nano Sketch
 The original Arduino sketch code set up the Si5351 module for operation within one frequency band. An encoder switch allowed selection of frequency and tuning steps within that one band. The author's original Arduino sketch codes are accessible to ARRL members in the https://www.arrl.org/qst-in-depth archive. The Arduino IDE originally required installation of the Adafruit SSD1306 (Adafruit_SSD1306.h) and the Adafruit Si5351 (Adafruit_SI5351.h) Libraries to compile this sketch.
 
-Our updated version 2.3.1 Arduino Nano sketch described below is based on Fontana's original code with the enhancements enumerated below.
+Our updated version 2.3.2 Arduino Nano sketch described below is based on Fontana's original code with the enhancements enumerated below.
 
-## Required Libraries for TunaTinS_v2.3.1 Sketch
+## Required Libraries for TunaTinS_v2.3.2 Sketch
 The Arduino IDE requires installation of the [Adafruit SSD_1306 library](https://github.com/adafruit/Adafruit_SSD1306) and NT7S's [Etherkit Si5351 library](https://github.com/etherkit/Si5351Arduino) from its Library Manager to compile the sketch.  The Upload Procedure for the libraries and sketch is posted [in the Wiki](https://github.com/kp4md/TunaTinS/wiki/Arduino-Upload-Procedure)
 
 ***
 
 # Arduino Nano Si5351 VFO Sketch – User Instruction Guide
-## Version 2.3.1 – for Arduino Nano with SSD1306 128x64 OLED Display and Integrated 10 MHz Frequency Calibration and Keyer
+## Version 2.3.2 – for Arduino Nano with SSD1306 128x64 OLED Display and Integrated 10 MHz Frequency Calibration and Keyer
 Original design: Bob Fontana AK3Y
 Optimizations & revisions: Carol Milazzo KP4MD
 
@@ -26,7 +26,7 @@ Optimizations & revisions: Carol Milazzo KP4MD
 
 ## Overview
 
-The Tuna Tin S v2.3.1 is a compact, Arduino-based low power telegraphy transmitter with:
+The Tuna Tin S v2.3.2 is a compact, Arduino-based low power telegraphy transmitter with:
 
 1. Si5351 frequency synthesizer
 1. OLED display (128×64, SSD1306)
@@ -107,13 +107,13 @@ The OLED display shows:
 1. The frequency tolerance of the Si5351 module’s quartz crystal may normally result in 1-2 kHz frequency error at 10 MHz. If desired, you may correct that error to 0.1 ppm across its entire frequency range (1 Hz at 10 MHz) using this procedure and a receiver tuned to WWV or other accurate 10 MHz frequency source, or an accurate frequency counter or spectrum analyzer.
 1. Enter calibration mode with a long press (1.5 – 3 s) on the encoder button.  Entering Calibration mode resets the ppb value to zero and the frequency display to 10000.000 kHz.
 1. The top display line shows the current calibration value in ppb. You adjust the encoder to determine the ppb value needed to compensate for the Si5351 quartz crystal frequency error.
-1. Connect an appropriate 50 ohm dummy load or attenuator to the Tuna Tin S output connector.
-1. Tune a nearby receiver to WWV or another accurate frequency reference on 10 MHz, or feed the Tuna TIn S output through an attenuator to an accurately calibrated frequency counter or spectrum analyzer.
-1. Move the slide switch to the Xmit position to enable the Si5351 synthesizer.
+1. Connect a telegraph key to its connector and an appropriate 50 ohm dummy load or attenuator to the Tuna Tin S output connector.
+1. Tune a nearby receiver to WWV or another stable and accurate frequency reference on 10 MHz, or feed the Tuna TIn S output through an attenuator to an accurately calibrated frequency counter or spectrum analyzer.
+1. Set the key mode to Straight Key and depress the telegraph key to enable the Si5351 synthesizer.
 1. If using a nearby receiver, listen for the heterodyne tone in the receiver and adjust the encoder until you hear the zero beat of the Si5351 synthesizer against WWV or the reference 10 MHz signal. If using a frequency counter or spectrum analyzer, rotate the encoder to adjust calibration value until you achieve a 10.000000 MHz frequency reading. Toggle the encoder between digit adjust and digit select modes as needed for fine adjustment.
-1. Disable the Si5351 synthesizer with the slide switch
+1. Release the telegraph key to disable the Si5351 synthesizer when finished.
 1. **Very long press (>3 s)** the encoder button to store the calibration factor permanently and exit to normal operating mode.  
-**A Long press (1.5 – 3 s)** toggles to normal operating mode without saving the ppb value. Toggling back to calibration mode will again reset the ppb value to zero and the display frequency to 10000.000 kHz.
+**A Long press (1.5 – 3 s)** restores the previous ppb value unchanged and toggles to normal operating mode. Toggling back to calibration mode will again reset the ppb value to zero and the display frequency to 10000.000 kHz.
 1. As the Si5351 reference crystal is not temperature compensated, after calibration the Si5351 frequency may normally vary within 1-2 Hz at 10 MHz due to changes in ambient temperature.
 
 ***
@@ -181,7 +181,7 @@ The OLED display shows:
 # Display Examples
 ## Normal Frequency Digit Adjust Encoder Mode Display
 * 40m Freq (kHz) <- top line (band name) & RX (Receive Mode)
-* .              <- small dot shows Digit Adjust Encoder Mode
+* .              <- small dot shows whether Digit Adjust Encoder Mode or Step Size Mode is active
 * 7030.000       <- large frequency display with an underline cursor below the digit that is being adjusted
 * Step 1 kHz     <- bottom line (step size) & Iambic Keyer Mode speed 15 wpm
 
@@ -189,15 +189,15 @@ The OLED display shows:
 
 ## 60CHm Channel Mode
 * 60CHm Freq (kHz) <- top line (band name) & TX (Transmit Mode)
-* .              <- small dot shows Channel Selection Encoder Mode
+* .              <- small dot shows Channel Selection Encoder Mode (Channel change or Band Change)
 * 5332.000       <- large frequency display
 * Channel 1      <- bottom line (Channel #) & Straight Key Mode
 
 ![60m Channel Mode](https://github.com/kp4md/TunaTinS/blob/main/IMG_6417.JPG)
 
 ## Calibration Mode
-* Calibrate 102200 ppb <- top line shows current calibration factor
-* .                    <- small dot shows Digit Adjust Encoder Mode
+* Calibrate 102200 ppb <- top line shows current calibration factor (this value is set during calibration and varies with each Si5351 module)
+* .                    <- small dot shows whether Digit Adjust Encoder Mode or Step Size Mode is active
 * 9998.978             <- large frequency display with an underline cursor below the digit that is being adjusted
 * Step 1 Hz            <- bottom line (step size)
 
@@ -226,7 +226,7 @@ The OLED display shows:
 ***
 
 # Version Info
-## Sketch Version: v2.3.1 (15Dec2025)
+## Sketch Version: v2.3.2 (26Nov2026)
 ## Optimizations:
 1. Reduced RAM usage (PROGMEM for strings/arrays)
 1. Faster ISR for rotary encoder
