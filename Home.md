@@ -213,7 +213,7 @@ The OLED display shows:
 # Notes & Tips
 1. Safe Frequency Range: Avoid setting frequencies outside 4 kHz – 225 MHz
 1. EEPROM Writes: Frequent saving can wear out EEPROM; only saves on long press
-1. Si5351 Output: Only enabled in TR mode; otherwise outputs are disabled to prevent interference
+1. Si5351 Output: Only enabled when the telegraph key is pressed to prevent interference during reception
 1. Step size 0 Behavior: When step size = 0, encoder rotates through bands instead of frequencies
 
 ***
