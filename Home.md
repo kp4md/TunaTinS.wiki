@@ -68,7 +68,7 @@ The Tuna Tin S v2.3.2 is a compact, Arduino-based low power telegraphy transmitt
 1. EC11 (KY-040) Rotary encoder with push-button
 1. Straight key or iambic keyer adjustable from 8 wpm to 40 wpm.
 1. A 700 Hz sidetone is available on Arduino Nano pin D9
-1. SPDT slide switch input activates a DPDT relay for transmit mode.  One relay pole switches the antenna between the transmitter and an external receiver. The other relay pole originally pulled up the Arduino Nano D8 pin to mute the Si5351 during receive, but the paddle or straight key now electronically controls the Si5351 output.  See [our Project Schematic Diagram](https://github.com/kp4md/TunaTinS/wiki/Hardware-Diagrams#project-schematic-diagram).
+1. SPDT slide switch input activates a DPDT relay for transmit mode.  One relay pole switches the antenna between the transmitter and an external receiver. The other relay pole originally pulled up the Arduino Nano D8 pin to mute the Si5351 during receive, but the paddle or straight key now electronically controls the Si5351 output.  See [our Project Schematic Diagram](https://github.com/kp4md/TunaTinS/wiki/Hardware-Diagrams#project-schematic-diagram).  **Sketch v2.3.3 uses the SPDT slide switch to select Semi Break-in or MOX operation of the antenna relay.  Our original circuit requires the addition of an N-channel MOSFET to switch the relay for automated Semi break-in operation.**
 1. In addition to controlling the Tuna Tin S transmitter frequencies, the software allows the Si5351 to serve as a low-level signal source (Variable Frequency Oscillator) continuously variable from 4 kHz through 225 MHz.
 1. Each of the 15 amateur radio frequency bands from 2200m (137 kHz) through 1.25m (222 MHz) is preset to its QRP CW calling frequency upon power up.
 1. Retained the U.S. 60m channels band and added the WRC-15 60 meter 5351.5 - 5366.5 kHz band.
@@ -88,7 +88,7 @@ and save settings.
 **Rotation** → adjusts a frequency digit or step size.  
 **One quick tap (<0.5s)** → alternates the encoder between digit select and digit adjust modes.  
 **A medium press (0.5-1.5s)** → toggles between straight key and iambic keyer modes.  
-**Press, hold and rotate** → adjusts Keyer speed between 8 and 40 words per minute (only in Iambic Keyer Mode).  
+**Press, hold and rotate** → adjusts Keyer speed between 8 and 40 words per minute.  **In v.2.3.3 this also adjusts the Semi Break-in relay hang time for straight key operation.**
 **A long press (1.5-3s)** → toggles between normal operating mode and calibration mode.  
 **A very long press (>3s)** → saves the displayed frequency as a user-defined startup frequency (in normal mode) or saves the displayed ppb crystal correction factor (in calibration node) into non-volatile EEPROM.
 1. The tuning steps are: Band change, 1 MHz, 100 kHz, 10 kHz, 1 kHz, 100 Hz, 10 Hz and 1 Hz, in either direction. The 60CHm band tuning steps through the USA's five discrete 5 MHz channels.
@@ -100,9 +100,9 @@ and save settings.
 ## Rotary Encoder
 1. Rotate: changes frequency or selects digits, depending on the encoder mode
 1. Press: toggles modes or saves values
-## Slide Switch (TR_Pin)
-1. When LOW, switches the antenna relay to the transmitter.
-1. When HIGH, switches the antenna relay to an external receiver.
+## Slide Switch for manual control of the antenna relay (and Semi Break-in operation in v2.3.3) (TR_Pin)
+1. When LOW, switches the antenna relay to the transmitter (MOX operation).
+1. When HIGH, switches the antenna relay to an external receiver (engages Semi Break-in operation in v2.3.3).
 
 ***
 
@@ -136,7 +136,7 @@ The OLED display shows:
 
 ### Keyer Speed Adjustment
 
-**Press, hold, and rotate the encoder** to adjust the iambic keyer to the desired speed between 8 wpm and 40 wpm.
+**Press, hold, and rotate the encoder** to adjust the iambic keyer to the desired speed between 8 wpm and 40 wpm.  It also adjusts the Semi Break-in relay hang time for Straight Key operation.
 
 ## Calibration Mode (CalMode = true)
 1. The frequency tolerance of the Si5351 module’s quartz crystal may normally result in 1-2 kHz frequency error at 10 MHz. If desired, you may correct that error to 0.1 ppm across its entire frequency range (1 Hz at 10 MHz) using this procedure and a receiver tuned to WWV or other accurate 10 MHz frequency source, or an accurate frequency counter or spectrum analyzer.
@@ -195,7 +195,7 @@ The OLED display shows:
 
 **500 – 1500 ms (medium)** →       Toggle Straight Key Mode ↔ Iambic Keyer Mode
 
-**Press, hold and rotate** → Adjust Keyer speed (only in Iambic Keyer Mode)
+**Press, hold and rotate** → Adjust Keyer speed (and Semi Break-in relay hang time for Straight Key Mode)
 
 **1500 – 3000 ms (long)** →       Toggle Normal Mode ↔ Calibration Mode
 
@@ -207,9 +207,9 @@ The OLED display shows:
 
 # TR (Transmit) Control
 1. Slide switch input on TR_Pin
-1. When activated (LOW): switches the antenna to the transmitter.
-1. When deactivated (HIGH): switches the antenna to an external receiver.
-1. The T-R indicator in the upper right hand corner of the OLED display indicates the status of this switch as "TX" or "RX" 
+1. When activated (LOW): switches the antenna to the transmitter (MOX operation).
+1. When deactivated (HIGH): switches the antenna to an external receiver (engages Semi Break-in antenna relay switching in v2.3.3).
+1. The T-R indicator in the upper right hand corner of the OLED display indicates the status of the antenna relay as "TX" or "RX" 
 
 ***
 
@@ -261,7 +261,7 @@ The OLED display shows:
 ***
 
 # Version Info
-## Sketch Version: v2.3.2 (26Nov2026)
+## Sketch Version: v2.3.3 (27Nov2026)
 ## Optimizations:
 1. Reduced RAM usage (PROGMEM for strings/arrays)
 1. Faster ISR for rotary encoder
