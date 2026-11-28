@@ -69,7 +69,7 @@ The Tuna Tin S v2.3.2 is a compact, Arduino-based low power telegraphy transmitt
 1. Straight key or iambic keyer adjustable from 8 wpm to 40 wpm.
 1. A 700 Hz sidetone is available on Arduino Nano pin D9
 1. SPDT slide switch input activates a DPDT relay for transmit mode.  One relay pole switches the antenna between the transmitter and an external receiver. The other relay pole originally pulled up the Arduino Nano D8 pin to mute the Si5351 during receive, but the paddle or straight key now electronically controls the Si5351 output.  See [our Project Schematic Diagram](https://github.com/kp4md/TunaTinS/wiki/Hardware-Diagrams#project-schematic-diagram).  **Sketch v2.3.3 uses the SPDT slide switch to select Semi Break-in or MOX operation of the antenna relay.  Our original circuit requires the addition of an N-channel MOSFET to switch the relay for automated Semi break-in operation.**
-1. In addition to controlling the Tuna Tin S transmitter frequencies, the software allows the Si5351 to serve as a low-level signal source (Variable Frequency Oscillator) continuously variable from 4 kHz through 225 MHz.
+1. In addition to controlling the Tuna Tin S transmitter frequencies, the software allows the Si5351 to serve as a low-level signal source and frequency reference accurate to 0,1 ppm (Variable Frequency Oscillator) continuously variable from 4 kHz through 225 MHz.
 1. Each of the 15 amateur radio frequency bands from 2200m (137 kHz) through 1.25m (222 MHz) is preset to its QRP CW calling frequency upon power up.
 1. Retained the U.S. 60m channels band and added the WRC-15 60 meter 5351.5 - 5366.5 kHz band.
 1. Each frequency band retains its last used frequency in memory while powered up.
