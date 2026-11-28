@@ -1,6 +1,40 @@
 Welcome to the TunaTinS wiki!
 
-# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.3.2 with 10 MHz Calibration and Iambic Keyer
+# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.3.3 with Iambic Keyer, Semi Break-in and 0.1 ppm Frequency Calibration (27 NOV 2026)
+
+## **TunaTinS_v2.3.3 is an incremental release of the Tuna Tin S VFO/Low Power (QRP) HF transmitter Arduino Nano sketch incorporating the following changes since v2.3.2:**
+
+1. **Semi Break-in Mode** automatically switches the antenna relay from an external receiver to the transmitter upon tapping the telegraph key in either iambic keyer or straight key modes,  The transmitter output is enabled 15 ms after relay activation to prevent hot switching.  The antenna relay remains connected to the transmitter for a duration of 15000/wpm ms after each element to prevent relay chattering between elements.  In Straight Key Mode, the WPM keyer speed control serves to adjust the relay hang time.
+
+| Keyer Speed WPM | Relay Hang Time (ms) |
+| --- | --- |
+| 8 | 1875 |
+| 10 | 1500 |
+| 15 | 1000 |
+| 18 |  833 |
+| 20 | 750 |
+| 30 | 500 |
+| 40 | 375 |
+
+2. **MOX Operation**  The Arduino Nano pin D8 serves as a input to sense the activation of the antenna relay by an external switch, also known as "MOX" operation.  Arduino pin D8 is configured as an active-LOW input. The OLED reports "TX" for transmit when either the internal relay is active or the external MOX input is active.
+
+3. **Hardware Modification**  The Semi Break-In function requires the addition of a suitable logic-level N-channel MOSFET such as a BS170 as a low-side switch for the antenna relay coil, a flyback diode across the relay coil, with its cathode toward the positive coil supply, and a gate pulldown resistor (typically 100 kΩ) so the relay remains off while the Arduino is resetting or starting up.
+
+<img width="1570" height="857" alt="RelayMOSFET" src="https://github.com/user-attachments/assets/08e7e311-0e67-45bd-bf84-483577c701fe" />
+<img width="736" height="412" alt="BS170" src="https://github.com/user-attachments/assets/a9855c78-2052-4fc4-b1cd-a82d0130f324" />
+
+## [Try the Wokwi Simulator](https://wokwi.com/projects/481905694755284993)
+[<img width="1920" height="1080" alt="TunaTinSv2 3 3_Wokwi" src="https://github.com/user-attachments/assets/c77c41f5-5da0-454d-ac1d-3d6e5695d835" />](https://wokwi.com/projects/481905694755284993)
+
+**Required Libraries**
+Use the Arduino IDE Library Manager to install the [Adafruit SSD_1306 library](https://github.com/adafruit/Adafruit_SSD1306) and NT7S's [Etherkit Si5351 library](https://github.com/etherkit/Si5351Arduino) in the Arduino IDE before compiling this sketch.
+
+**Arduino IDE Compiler Report for the Arduino Nano:**
+Sketch uses 28482 bytes (92%) of program storage space. Maximum is 30720 bytes.
+Global variables use 667 bytes (32%) of dynamic memory, leaving 1381 bytes for local variables. Maximum is 2048 bytes.
+
+---
+# Arduino Nano Si5351 VFO Sketch TunaTinS_v2.3.2 with Iambic Keyer and 0.1 ppm Frequency Calibration (26 NOV 2026)
 ## Arduino Nano VFO sketch for Bob Fontana AK3Y's Tuna Tin S QRPp CW Transmitter or a Stand-alone VFO
 
 This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy (CW) transmitter designed by Bob Fontana, AK3Y. The full circuit description and construction details are published in December 2020 QST Journal with an update in the September 2022 issue https://www.arrl.org/qst .
