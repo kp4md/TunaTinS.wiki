@@ -25,7 +25,7 @@ Welcome to the TunaTinS wiki!
 
 ## [Try the Wokwi Online Simulator](https://wokwi.com/projects/481905694755284993)
 
-[<img width="1920" height="720" alt="TunaTinSv2 3 3_Wokwi" src="https://github.com/user-attachments/assets/c77c41f5-5da0-454d-ac1d-3d6e5695d835" />](https://wokwi.com/projects/481905694755284993)
+[<img width="1920" height="720" alt="TunaTinSv2 3 3_Wokwi" src="https://github.com/user-attachments/assets/6a8bc36c-c980-43f7-a0fc-ebd7c0ee1b20" />](https://wokwi.com/projects/481905694755284993)
 
 **Required Libraries**
 Use the Arduino IDE Library Manager to install the [Adafruit SSD_1306 library](https://github.com/adafruit/Adafruit_SSD1306) and NT7S's [Etherkit Si5351 library](https://github.com/etherkit/Si5351Arduino) in the Arduino IDE before compiling this sketch.
