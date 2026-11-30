@@ -13,11 +13,11 @@ The NMØS Class E filter design tool is available at [Class E Design Spreadsheet
 
 ***
 
-# Interactive Arduino Simulator TunaTinS_v2.3.1 or Later
+# Interactive Arduino Simulator TunaTinS_v2.3.3
 
 Click the image to enter the simulator.  Click the green arrow icon to start the simulation.  
 The sketch user guide is at [https://github.com/kp4md/TunaTinS/wiki#hardware-controls](https://github.com/kp4md/TunaTinS/wiki#hardware-controls)
-[![Arduino Simulator](https://github.com/kp4md/TunaTinS/blob/main/TunaTinS_v2.3.0_Sim.png)](https://wokwi.com/projects/450424744990819329)
+[<img width="1920" height="720" alt="TunaTinSv2 3 3_Wokwi" src="https://github.com/user-attachments/assets/0e486139-ee1d-4d06-99ff-99f9360b52f4" />](https://wokwi.com/projects/481905694755284993)
 
 ***
 
@@ -34,3 +34,17 @@ _**[Starting with firmware version 2.3.0, an iambic paddle or straight key at J2
 This diagram adds the iambic paddle or straight key input at J2 for the integrated electronic keyer, software keying of the Si5351 output, and a sidetone output for monitoring the sent signal.
 
 <img width="1600" height="480" alt="TunaTinSwithGateDriver_RevE" src="https://github.com/user-attachments/assets/d889a8ac-c443-458b-880b-ac3de0f5fd60" />
+
+# Sidetone Output Circuit added in sketch version 2.3.0
+
+This 8 ohm passive electromagnetic buzzer is connected to pin D9 through a 220 ohm series resistor and a parallel flyback diode.  
+This type of passive buzzer renders a maximum volume between 2000 and 2500 Hz.
+
+<img width="1408" height="600" alt="TunaTinSSidetone" src="https://github.com/user-attachments/assets/e0f67550-285f-4da3-80c6-ee126f0d78c4" />
+
+# Semi Break-in Antenna Relay Control circuit added in sketch version 2.3.3
+
+The source and drain of the BS170 are connected across the contacts of SW1.  The 100 ohm resistor is optional.
+
+<img width="1570" height="720" alt="RelayMOSFET" src="https://github.com/user-attachments/assets/82a19de3-d053-4160-8163-5022d5560804" />
+
