@@ -20,7 +20,7 @@ Welcome to the TunaTinS wiki!
 
 3. **Hardware Modification**  The Semi Break-In function requires the addition of a suitable logic-level N-channel MOSFET such as a BS170 as a low-side switch for the antenna relay coil, a flyback diode across the relay coil, with its cathode toward the positive coil supply, and a gate pulldown resistor (typically 100 kΩ) so the relay remains off while the Arduino is resetting or starting up.
 
-<img width="1570" height="720" alt="RelayMOSFET" src="https://github.com/user-attachments/assets/08e7e311-0e67-45bd-bf84-483577c701fe" />
+<img width="1570" height="720" alt="RelayMOSFET" src="https://github.com/user-attachments/assets/63183a90-2d75-43db-b96b-102d60aaa4ea" />
 <img width="736" height="412" alt="BS170" src="https://github.com/user-attachments/assets/a9855c78-2052-4fc4-b1cd-a82d0130f324" />
 
 ## [Try the Wokwi Online Simulator](https://wokwi.com/projects/481905694755284993)
