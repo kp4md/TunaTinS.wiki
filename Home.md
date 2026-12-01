@@ -40,6 +40,8 @@ If necessary to change the CLK0 Local Oscillator signal level, uncomment and edi
 
 **Full Changelog**: https://github.com/kp4md/TunaTinS/compare/v2.3.3...v2.3.4
 
+**[Download TunaTinS_v2.3.4.ino](https://github.com/kp4md/TunaTinS/releases/tag/v2.3.4)**
+
 ---
 
 # Arduino Nano Si5351 VFO Sketch TunaTinS_v2.3.3 with Iambic Keyer, Semi Break-in and 0.1 ppm Frequency Calibration (27 NOV 2026)
