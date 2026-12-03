@@ -1,5 +1,5 @@
 # Tuna Tin S QRP – Quick Reference Card
-**Version 2.3.4 – Arduino Nano + SSD1306**
+**Version 2.3.5 – Arduino Nano + SSD1306**
 
 ***
 
@@ -9,6 +9,7 @@
 * **Short Press <500 ms** →   Toggle Encoder Mode (Digit Select ↔ Digit Adjust)
 * **Medium Press 500-1500 ms** →   Toggle Straight Key ↔ Iambic Keyer Mode
 * **Press, hold and rotate** → Adjust Keyer speed in Iambic Keyer Mode, Adjust Semi Break-in Hang Time in Straight Key Mode
+* **Two Quick Taps <350 ms** →   Toggle Sidetone (Off ↔ On)
 * **Long Press 1.5–3 s** →   Toggle Calibration Mode ↔ Normal Operation Mode
 * **Very Long Press >3 s** →       Save calibration (Calibration Mode) or user-defined default startup frequency (Normal Mode)
 
@@ -91,7 +92,7 @@
 ## TR / Transmit Switch
 
 * LOW → Manually activates antenna relay (MOX Operation)
-* HIGH → Automatic Semi Break-in Operation
+* HIGH → Telegraph key/paddle automatically activates antenna relay (Semi Break-in Operation)
 
 ***
 
@@ -113,6 +114,6 @@
 
 This provides a complete operational reference without consulting the full manual.
 
-**30 November 2026**
+**02 December 2026**
 
 **Contact Carol Milazzo at kp4md@arrl.net**
