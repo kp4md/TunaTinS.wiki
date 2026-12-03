@@ -1,15 +1,16 @@
 Welcome to the TunaTinS wiki!
 
-# **TunaTinS_v2.3.4 Arduino Si5351 VFO with Iambic Keyer, Semi Break-in, 0.1 ppm Frequency Calibration & Receiver Local Oscillator (30 NOV 2026)**
+# **TunaTinS_v2.3.5 Arduino Si5351 VFO with Iambic Keyer, Semi Break-in, 0.1 ppm Frequency Calibration & Receiver Local Oscillator (02 DEC 2026)**
 
-## **TunaTinS_v2.3.4 is an incremental release of the Tuna Tin S VFO/Low Power (QRP) HF transmitter Arduino Nano sketch incorporating the following changes since v2.3.3:**
+## **TunaTinS_v2.3.5 is an incremental release of the Tuna Tin S VFO/Low Power (QRP) HF transmitter Arduino Nano sketch incorporating the following changes since v2.3.3:**
 
 1. **The OLED now confirms each duration encoder press with a plain language message:**   
 
-    **A quick tap to the encoder (<0.5s)** displays "Digit Adjust" or "Digit Select".  
-    **A Medium Press (0.5-1.5s)** displays "Iambic Keyer" or "Straight Key".  
-    **A Long Press (1.5-3s)** displays "Calibration On" or "Calibration Aborted".  
-    **A Very Long Press (>3s)** displays "Calibration Saved" or "Defaults Saved".
+    **A quick tap to the encoder (<0.5s)** displays "DIGIT ADJUST" or "DIGIT SELECT".  
+    **A Medium Press (0.5-1.5s)** displays "IAMBIC KEYER" or "STRAIGHT KEY".  
+    **Two quick taps to the encoder**  displays "SIDETONE ON" or "SIDETONE OFF"
+    **A Long Press (1.5-3s)** displays "Calibration On" or "CALIB ABORTED!".  
+    **A Very Long Press (>3s)** displays "CALIB SAVED!" or "DEFAULT SAVED!".
     
 3. **Receiver Local Oscillator:**  In addition to the Si5351 synthesizer CLK1 output providing the transmitter frequency, the user may optionally program a separate CLK0 output to serve as a tracking fixed-frequency offset local oscillator for a companion superheterodyne or direct conversion receiver.  The Arduino Nano enables the CLK0 output during reception and disables it during transmission.  
 
