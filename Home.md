@@ -8,7 +8,7 @@ Welcome to the TunaTinS wiki!
 
     **A quick tap to the encoder (<0.5s)** displays "DIGIT ADJUST" or "DIGIT SELECT".  
     **A Medium Press (0.5-1.5s)** displays "IAMBIC KEYER" or "STRAIGHT KEY".  
-    **Two quick taps to the encoder**  displays "SIDETONE ON" or "SIDETONE OFF"
+    **Two quick taps to the encoder (<350ms)**  displays "SIDETONE ON" or "SIDETONE OFF".  
     **A Long Press (1.5-3s)** displays "Calibration On" or "CALIB ABORTED!".  
     **A Very Long Press (>3s)** displays "CALIB SAVED!" or "DEFAULT SAVED!".
     
@@ -90,15 +90,15 @@ This code is used with the Tuna Tin S, a low power amateur radio radiotelegraphy
 ## Original Arduino Nano Sketch
 The original Arduino sketch code set up the Si5351 module for operation within one frequency band. An encoder switch allowed selection of frequency and tuning steps within that one band. The author's original Arduino sketch codes are accessible to ARRL members in the https://www.arrl.org/qst-in-depth archive. The Arduino IDE originally required installation of the Adafruit SSD1306 (Adafruit_SSD1306.h) and the Adafruit Si5351 (Adafruit_SI5351.h) Libraries to compile this sketch.
 
-Our updated version 2.3.2 Arduino Nano sketch described below is based on Fontana's original code with the enhancements enumerated below.
+Our updated version 2.3.5 Arduino Nano sketch described below is based on Fontana's original code with the enhancements enumerated below.
 
-## Required Libraries for TunaTinS_v2.3.2 Sketch
+## Required Libraries for TunaTinS Sketch v2.3.2 and later
 The Arduino IDE requires installation of the [Adafruit SSD_1306 library](https://github.com/adafruit/Adafruit_SSD1306) and NT7S's [Etherkit Si5351 library](https://github.com/etherkit/Si5351Arduino) from its Library Manager to compile the sketch.  The Upload Procedure for the libraries and sketch is posted [in the Wiki](https://github.com/kp4md/TunaTinS/wiki/Arduino-Upload-Procedure)
 
 ***
 
 # Arduino Nano Si5351 VFO Sketch – User Instruction Guide
-## Version 2.3.2 – for Arduino Nano with SSD1306 128x64 OLED Display and Integrated 10 MHz Frequency Calibration and Keyer
+## Version 2.3.5 – for Arduino Nano with SSD1306 128x64 OLED Display and Integrated 10 MHz Frequency Calibration and Keyer
 Original design: Bob Fontana AK3Y
 Optimizations & revisions: Carol Milazzo KP4MD
 
@@ -106,14 +106,14 @@ Optimizations & revisions: Carol Milazzo KP4MD
 
 ## Overview
 
-The Tuna Tin S v2.3.2 is a compact, Arduino-based low power telegraphy transmitter with:
+The Tuna Tin S v2.3.5 is a compact, Arduino-based low power telegraphy transmitter with:
 
 1. Si5351 frequency synthesizer
 1. OLED display (128×64, SSD1306)
 1. EC11 (KY-040) Rotary encoder with push-button
 1. Straight key or iambic keyer adjustable from 8 wpm to 40 wpm.
 1. A 700 Hz sidetone is available on Arduino Nano pin D9
-1. SPDT slide switch input activates a DPDT relay for transmit mode.  One relay pole switches the antenna between the transmitter and an external receiver. The other relay pole originally pulled up the Arduino Nano D8 pin to mute the Si5351 during receive, but the paddle or straight key now electronically controls the Si5351 output.  See [our Project Schematic Diagram](https://github.com/kp4md/TunaTinS/wiki/Hardware-Diagrams#project-schematic-diagram).  **Sketch v2.3.3 uses the SPDT slide switch to select Semi Break-in or MOX operation of the antenna relay.  Our original circuit requires the addition of an N-channel MOSFET to switch the relay for automated Semi break-in operation.**
+1. SPDT slide switch input activates a DPDT relay for transmit mode.  One relay pole switches the antenna between the transmitter and an external receiver. The other relay pole originally pulled up the Arduino Nano D8 pin to mute the Si5351 during receive, but the paddle or straight key now electronically controls the Si5351 output.  See [our Project Schematic Diagram](https://github.com/kp4md/TunaTinS/wiki/Hardware-Diagrams#project-schematic-diagram).  **Sketch v2.3.3 and later uses the SPDT slide switch to select Semi Break-in or MOX operation of the antenna relay.  Our original circuit requires the addition of an N-channel MOSFET to switch the relay for automated Semi break-in operation.**
 1. In addition to controlling the Tuna Tin S transmitter frequencies, the software allows the Si5351 to serve as a low-level signal source and frequency reference accurate to 0,1 ppm (Variable Frequency Oscillator) continuously variable from 4 kHz through 225 MHz.
 1. Each of the 15 amateur radio frequency bands from 2200m (137 kHz) through 1.25m (222 MHz) is preset to its QRP CW calling frequency upon power up.
 1. Retained the U.S. 60m channels band and added the WRC-15 60 meter 5351.5 - 5366.5 kHz band.
@@ -133,7 +133,8 @@ and save settings.
 **Rotation** → adjusts a frequency digit or step size.  
 **One quick tap (<0.5s)** → alternates the encoder between digit select and digit adjust modes.  
 **A medium press (0.5-1.5s)** → toggles between straight key and iambic keyer modes.  
-**Press, hold and rotate** → adjusts Keyer speed between 8 and 40 words per minute.  **In v.2.3.3 this also adjusts the Semi Break-in relay hang time for straight key operation.**  
+**Press, hold and rotate** → adjusts Keyer speed between 8 and 40 words per minute.  **In v.2.3.3 and later this also adjusts the Semi Break-in relay hang time for straight key operation.**  
+**Two quick taps (<350ms)** → toggles the sidetone on and off.  
 **A long press (1.5-3s)** → toggles between normal operating mode and calibration mode.  
 **A very long press (>3s)** → saves the displayed frequency as a user-defined startup frequency (in normal mode) or saves the displayed ppb crystal correction factor (in calibration node) into non-volatile EEPROM.
 1. The tuning steps are: Band change, 1 MHz, 100 kHz, 10 kHz, 1 kHz, 100 Hz, 10 Hz and 1 Hz, in either direction. The 60CHm band tuning steps through the USA's five discrete 5 MHz channels.
@@ -143,11 +144,11 @@ and save settings.
 
 # Hardware Controls
 ## Rotary Encoder
-1. Rotate: changes frequency or selects digits, depending on the encoder mode
-1. Press: toggles modes or saves values
-## Slide Switch for manual control of the antenna relay (and Semi Break-in operation in v2.3.3) (TR_Pin)
-1. When LOW, switches the antenna relay to the transmitter (MOX operation).
-1. When HIGH, switches the antenna relay to an external receiver (engages Semi Break-in operation in v2.3.3).
+1. Rotate: changes frequency or selects digits, depending on the encoder mode.  Press, hold and rotate adjusts the iambic keyer speed.
+1. Press: toggles modes, or a very long press (>3s) saves a user-defined startup frequency or a new calibration factor value.
+## Slide Switch selects manual control of the antenna relay (MOX) or Semi Break-in operation (TR_Pin)
+1. When LOW, manually switches the transmit-receive antenna relay (MOX operation).
+1. When HIGH, Arduino switches the transmit-receive antenna relay in response to the telegraph key/paddle (Semi Break-in operation).
 
 ***
 
@@ -170,7 +171,7 @@ The OLED display shows:
 ## Encoder Modes
 ### Frequency Digit Adjust Mode (default, EncMode = false)
 1. Rotating the encoder changes the frequency by the current step size
-1. Tap the encoder button once quickly to toggle between digit adjust and digit select modes
+1. Tap the encoder button once quickly to toggle between digit adjust and digit select modes.  A brief "DIGIT ADJUST" or "DIGIT SELECT" message confirms the operation.
 
 ### Digit Select Mode (EncMode = true)
 1. Rotate the encoder to select the active digit / step size for fine adjustments. The Step size appears in the bottom display line and as an underline cursor under the digit being tuned.
@@ -183,17 +184,21 @@ The OLED display shows:
 
 **Press, hold, and rotate the encoder** to adjust the iambic keyer to the desired speed between 8 wpm and 40 wpm.  It also adjusts the Semi Break-in relay hang time for Straight Key operation.
 
+### Enable/Disable Sidetone
+
+**Tap the encoder pushbutton twice quickly (<350ms)** to toggle the sidetone on or off.  A brief "SIDETONE ON" or "SIDETONE OFF" message confirms the operation.
+
 ## Calibration Mode (CalMode = true)
 1. The frequency tolerance of the Si5351 module’s quartz crystal may normally result in 1-2 kHz frequency error at 10 MHz. If desired, you may correct that error to 0.1 ppm across its entire frequency range (1 Hz at 10 MHz) using this procedure and a receiver tuned to WWV or other accurate 10 MHz frequency source, or an accurate frequency counter or spectrum analyzer.
-1. Enter calibration mode with a long press (1.5 – 3 s) on the encoder button.  Entering Calibration mode resets the ppb value to zero and the frequency display to 10000.000 kHz.
+1. Enter calibration mode with a long press (1.5 – 3 s) on the encoder button.  Entering Calibration mode resets the ppb value to zero and the frequency display to 10000.000 kHz.  A brief "CALIBRATION ON" message confirms the operation.
 1. The top display line shows the current calibration value in ppb. You adjust the encoder to determine the ppb value needed to compensate for the Si5351 quartz crystal frequency error.
 1. Connect a telegraph key to its connector and an appropriate 50 ohm dummy load or attenuator to the Tuna Tin S output connector.
 1. Tune a nearby receiver to WWV or another stable and accurate frequency reference on 10 MHz, or feed the Tuna TIn S output through an attenuator to an accurately calibrated frequency counter or spectrum analyzer.
 1. Set the key mode to Straight Key and depress the telegraph key to enable the Si5351 synthesizer.
 1. If using a nearby receiver, listen for the heterodyne tone in the receiver and adjust the encoder until you hear the zero beat of the Si5351 synthesizer against WWV or the reference 10 MHz signal. If using a frequency counter or spectrum analyzer, rotate the encoder to adjust calibration value until you achieve a 10.000000 MHz frequency reading. Toggle the encoder between digit adjust and digit select modes as needed for fine adjustment.
 1. Release the telegraph key to disable the Si5351 synthesizer when finished.
-1. **Very long press (>3 s)** the encoder button to store the calibration factor permanently and exit to normal operating mode.  
-**A Long press (1.5 – 3 s)** restores the previous ppb value unchanged and toggles to normal operating mode. Toggling back to calibration mode will again reset the ppb value to zero and the display frequency to 10000.000 kHz.
+1. **Very long press (>3 s)** the encoder button to store the calibration factor permanently and exit to normal operating mode.  A brief "CALIB SAVED!" message confirms the operation.
+**A Long press (1.5 – 3 s)** restores the previous ppb value unchanged and toggles to normal operating mode. Toggling back to calibration mode will again reset the ppb value to zero and the display frequency to 10000.000 kHz.  A brief "CALIB ABORTED!" message confirms the operation.
 1. As the Si5351 reference crystal is not temperature compensated, after calibration the Si5351 frequency may normally vary within 1-2 Hz at 10 MHz due to changes in ambient temperature.
 
 ***
@@ -219,7 +224,11 @@ The OLED display shows:
 * Frequency
 * Band
 * Step size
-## EEPROM stores these settings and reloads them on boot
+* Iambic keyer speed
+
+A brief "DEFAULT SAVED!" message confirms the operation.
+
+EEPROM stores these settings and reloads them on boot
 
 ***
 
@@ -242,7 +251,9 @@ The OLED display shows:
 
 **Press, hold and rotate** → Adjust Keyer speed (and Semi Break-in relay hang time for Straight Key Mode)
 
-**1500 – 3000 ms (long)** →       Toggle Normal Mode ↔ Calibration Mode
+**Two rapid taps < 350 ms** →             Toggle Sidetone off ↔ Sidetone on
+
+**1500 – 3000 ms (long)** →       Toggle Calibration Mode ↔ Normal Mode
 
 **> 3000 ms (very long)** →             Save user default startup frequency (if in Normal Mode) ↔ Save calibration factor and return to Normal Mode (if in Calibration Mode)
 
@@ -252,8 +263,8 @@ The OLED display shows:
 
 # TR (Transmit) Control
 1. Slide switch input on TR_Pin
-1. When activated (LOW): switches the antenna to the transmitter (MOX operation).
-1. When deactivated (HIGH): switches the antenna to an external receiver (engages Semi Break-in antenna relay switching in v2.3.3).
+1. When activated (LOW): manually switches the antenna relay to the transmitter (MOX operation).
+1. When deactivated (HIGH): Arduino switches the antenna relay in response to the telegraph key/paddle (Semi Break-in operation).
 1. The T-R indicator in the upper right hand corner of the OLED display indicates the status of the antenna relay as "TX" or "RX" 
 
 ***
@@ -306,7 +317,7 @@ The OLED display shows:
 ***
 
 # Version Info
-## Sketch Version: v2.3.3 (27Nov2026)
+## Sketch Version: v2.3.5 (02Dec2026)
 ## Optimizations:
 1. Reduced RAM usage (PROGMEM for strings/arrays)
 1. Faster ISR for rotary encoder
